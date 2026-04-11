@@ -17,10 +17,11 @@ interface AiResult {
   fallback?: boolean
 }
 
-const LANGUAGE_MAP: Record<string, string> = {
-  html: 'html',
-  css: 'css',
-  js: 'javascript',
+function getLanguage(moduleSlug: string): string {
+  if (moduleSlug.startsWith('html')) return 'html'
+  if (moduleSlug.startsWith('css')) return 'css'
+  if (moduleSlug.startsWith('js') || moduleSlug.startsWith('javascript')) return 'javascript'
+  return 'plaintext'
 }
 
 const EXERCISE_TYPE_LABEL: Record<string, string> = {
@@ -158,9 +159,9 @@ export function CodeExerciseClient({
   const workerRef = useRef<Worker | null>(null)
   const timeoutRef = useRef<number | null>(null)
 
-  const language = LANGUAGE_MAP[moduleSlug] ?? 'plaintext'
-  const isJsModule = moduleSlug === 'js'
-  const isHtmlOrCss = moduleSlug === 'html' || moduleSlug === 'css'
+  const language = getLanguage(moduleSlug)
+  const isJsModule = language === 'javascript'
+  const isHtmlOrCss = language === 'html' || language === 'css'
 
   const cleanupWorker = useCallback(() => {
     if (timeoutRef.current !== null) {

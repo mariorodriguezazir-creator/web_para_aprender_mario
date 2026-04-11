@@ -41,7 +41,7 @@ export function HtmlPreview({ code, moduleSlug }: HtmlPreviewProps) {
         sandbox="allow-scripts"
         srcDoc={srcDoc}
         title="Vista previa del código"
-        className="h-48 w-full rounded-lg border border-slate-700 bg-white"
+        className="h-64 w-full rounded-lg border border-slate-700 bg-white"
       />
     </div>
   )

@@ -91,7 +91,7 @@ export default function ChatPanel({
       id="chat-panel"
       role="dialog"
       aria-label="Asistente de programación Devly"
-      className="fixed bottom-24 right-3 left-3 z-50 flex max-h-[600px] flex-col rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl sm:left-auto sm:right-6 sm:w-96"
+      className="fixed bottom-24 right-3 left-3 z-50 flex h-[min(600px,calc(100dvh-7rem))] flex-col rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl sm:left-auto sm:right-6 sm:w-96"
     >
       <div className="flex items-center justify-between gap-3 border-b border-slate-700 p-4">
         <div className="min-w-0 flex-1">
