@@ -41,3 +41,20 @@ yarn-error.log*
 next-env.d.ts
 
 /app/generated/prisma
+
+# logs
+*.log
+dev.log
+dev-server.log
+dev-server.err.log
+
+# internal project tooling (no subir)
+.sdd/
+.atl/
+.agents/
+.claude/
+.kiro/
+.playwright-mcp/
+
+# archivos internos generados
+all_files.txt
