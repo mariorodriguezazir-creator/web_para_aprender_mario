@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevLearn Platform — Epic 1 App Shell
 
-## Getting Started
+Core bootstrap for Next.js 15 + Tailwind v4 + Prisma 6 + Supabase connection scaffolding.
 
-First, run the development server:
+## Prerequisites
+
+- Node.js 20+
+- npm 10+
+- Supabase project (for real DB migration)
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create local environment file from template:
+
+```bash
+cp .env.local.example .env.local
+```
+
+3. Fill real values in `.env.local`:
+
+- `DATABASE_URL` (pooled, port 6543, `?pgbouncer=true`)
+- `DIRECT_URL` (direct, port 5432)
+- `GEMINI_API_KEY`
+
+4. Validate Prisma schema:
+
+```bash
+npx prisma validate
+```
+
+5. Run initial migration (requires real Supabase credentials):
+
+```bash
+npx prisma migrate dev --name init
+```
+
+6. Generate Prisma client:
+
+```bash
+npx prisma generate
+```
+
+7. Start development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open: http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes available in Epic-1
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — home + app shell + sidebar
+- `/lessons/html-basics/first-heading` — dynamic lesson placeholder
 
-## Learn More
+## Tailwind v4 note (important)
 
-To learn more about Next.js, take a look at the following resources:
+This project uses **Tailwind CSS v4 CSS-only setup**:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Global file: `app/globals.css`
+- Directive: `@import "tailwindcss";`
+- No `tailwind.config.js` / `tailwind.config.ts` required for this epic
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Reference: https://tailwindcss.com/docs/installation/framework-guides/nextjs
 
-## Deploy on Vercel
+## Environment & secrets
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `.env.local` is ignored by git
+- `.env.local.example` is committed
+- Never commit real credentials
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Troubleshooting
+
+### Prisma migrate fails with P1013 (invalid database URL)
+
+Cause: placeholder values still in `.env.local`.
+
+Fix:
+- Replace placeholders with real Supabase credentials
+- Ensure URL format is valid and password is URL-encoded when needed
+
+### Prisma migrate fails with connectivity/auth errors
+
+Fix:
+- Verify project reference and password
+- Confirm `DIRECT_URL` uses port `5432`
+- Confirm `DATABASE_URL` uses port `6543` with `?pgbouncer=true`
+
+### Sidebar not visible on mobile
+
+Use the `Open menu` button in the top-left corner.
+
+### Styles not applying
+
+Confirm `app/layout.tsx` imports `./globals.css` and `globals.css` contains `@import "tailwindcss";`

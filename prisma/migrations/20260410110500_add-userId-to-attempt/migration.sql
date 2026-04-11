@@ -1,0 +1,2 @@
+ALTER TABLE "Attempt"
+ADD COLUMN "userId" TEXT;

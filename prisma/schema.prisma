@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Module {
+  id         String      @id @default(cuid())
+  slug       String      @unique
+  title      String
+  order      Int
+  color      String
+  lessons    Lesson[]
+  capstone   Capstone?
+  challenges Challenge[]
+}
+
+model Lesson {
+  id          String      @id @default(cuid())
+  moduleId    String
+  slug        String      @unique
+  title       String
+  order       Int
+  theory      String
+  attempts    Attempt[]
+  exercises   Exercise[]
+  module      Module      @relation(fields: [moduleId], references: [id])
+  reviewCards ReviewCard[]
+}
+
+model Exercise {
+  id               String       @id @default(cuid())
+  lessonId         String
+  type             ExerciseType
+  order            Int
+  title            String
+  description      String
+  starterCode      String
+  evaluationRubric String
+  attempts         Attempt[]
+  lesson           Lesson       @relation(fields: [lessonId], references: [id])
+}
+
+model Attempt {
+  id         String   @id @default(cuid())
+  exerciseId String
+  lessonId   String
+  userId     String?
+  code       String
+  passed     Boolean
+  aiScore    Int
+  aiFeedback Json
+  createdAt  DateTime @default(now())
+  exercise   Exercise @relation(fields: [exerciseId], references: [id])
+  lesson     Lesson   @relation(fields: [lessonId], references: [id])
+}
+
+model BlockEvent {
+  id          String   @id @default(cuid())
+  userId      String
+  challengeId String?
+  capstoneId  String?
+  unlocksAt   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, challengeId])
+  @@unique([userId, capstoneId])
+  @@index([userId])
+}
+
+model ReviewCard {
+  id           String    @id @default(cuid())
+  userId       String
+  lessonId     String
+  repetitions  Int       @default(0)
+  interval     Int       @default(1)
+  easeFactor   Float     @default(2.5)
+  nextReviewAt DateTime  @default(now())
+  lastReviewAt DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  lesson       Lesson    @relation(fields: [lessonId], references: [id])
+
+  @@unique([userId, lessonId])
+  @@index([userId, nextReviewAt])
+}
+
+model Capstone {
+  id          String            @id @default(cuid())
+  moduleId    String            @unique
+  title       String
+  description String
+  brief       String            @db.Text
+  initialCode String            @db.Text
+  language    String            @default("javascript")
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  module      Module            @relation(fields: [moduleId], references: [id])
+  attempts    CapstoneAttempt[]
+}
+
+model CapstoneAttempt {
+  id         String   @id @default(cuid())
+  capstoneId String
+  userId     String
+  code       String   @db.Text
+  totalScore Int
+  passed     Boolean  @default(false)
+  aiFeedback Json
+  createdAt  DateTime @default(now())
+  capstone   Capstone @relation(fields: [capstoneId], references: [id])
+}
+
+enum ExerciseType {
+  BUILD_FROM_SCRATCH
+  DEBUG_CODE
+  COMPLETE_PARTIAL
+}
+
+enum DifficultyLevel {
+  JUNIOR
+  MID
+  SENIOR
+}
+
+model Challenge {
+  id               String             @id @default(cuid())
+  moduleId         String
+  difficulty       DifficultyLevel
+  title            String
+  description      String             @db.Text
+  starterCode      String             @db.Text
+  evaluationRubric String             @db.Text
+  language         String             @default("javascript")
+  order            Int
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  module           Module             @relation(fields: [moduleId], references: [id])
+  attempts         ChallengeAttempt[]
+
+  @@unique([moduleId, difficulty, order])
+}
+
+model ChallengeAttempt {
+  id          String    @id @default(cuid())
+  challengeId String
+  userId      String
+  code        String    @db.Text
+  passed      Boolean   @default(false)
+  aiScore     Int?
+  aiFeedback  Json?
+  createdAt   DateTime  @default(now())
+  challenge   Challenge @relation(fields: [challengeId], references: [id])
+
+  @@index([userId, challengeId])
+}
