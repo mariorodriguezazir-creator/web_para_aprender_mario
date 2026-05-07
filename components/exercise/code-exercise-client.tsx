@@ -439,40 +439,44 @@ export function CodeExerciseClient({
       </div>
 
       {shouldShowCssContext ? (
-        <section className="mb-4 rounded-lg border border-cyan-500/30 bg-slate-950/70 p-4">
-          <div className="mb-3 space-y-1">
-            <h4 className="text-sm font-semibold text-slate-100">
-              HTML disponible para este CSS
-            </h4>
-            <p className="text-xs leading-5 text-slate-400">
+        <details className="group mb-4 rounded-lg border border-cyan-500/30 bg-slate-950/70">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-semibold text-slate-100 marker:hidden">
+            <span>Ver HTML y selectores disponibles</span>
+            <span className="text-xs font-medium text-cyan-200 transition-transform group-open:rotate-180">
+              ▼
+            </span>
+          </summary>
+
+          <div className="border-t border-cyan-500/20 px-4 pb-4">
+            <p className="mb-3 mt-3 text-xs leading-5 text-slate-400">
               Usá esta estructura como mapa: tu CSS se aplica sobre este HTML de la vista
               previa. No tenés que escribir este HTML, solo apuntar bien los selectores.
             </p>
+
+            {htmlScaffold ? (
+              <pre className="max-h-56 overflow-auto rounded-lg border border-slate-800 bg-slate-900 p-3 text-xs leading-5 text-slate-200">
+                <code>{htmlScaffold}</code>
+              </pre>
+            ) : null}
+
+            {selectorReference.length > 0 ? (
+              <div className="mt-3">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-cyan-200">
+                  Selectores útiles
+                </p>
+                <ul className="flex flex-wrap gap-2">
+                  {selectorReference.map((selector) => (
+                    <li key={selector}>
+                      <code className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-xs text-cyan-100">
+                        {selector}
+                      </code>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
-
-          {htmlScaffold ? (
-            <pre className="max-h-56 overflow-auto rounded-lg border border-slate-800 bg-slate-900 p-3 text-xs leading-5 text-slate-200">
-              <code>{htmlScaffold}</code>
-            </pre>
-          ) : null}
-
-          {selectorReference.length > 0 ? (
-            <div className="mt-3">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-cyan-200">
-                Selectores útiles
-              </p>
-              <ul className="flex flex-wrap gap-2">
-                {selectorReference.map((selector) => (
-                  <li key={selector}>
-                    <code className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-xs text-cyan-100">
-                      {selector}
-                    </code>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </section>
+        </details>
       ) : null}
 
       {isHtmlOrCss ? (
