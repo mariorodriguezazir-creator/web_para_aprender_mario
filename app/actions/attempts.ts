@@ -3,14 +3,8 @@
 import { Prisma } from '@prisma/client'
 
 import { createSupabaseServerClient } from '@/lib/supabase/server'
-import { fallbackEvaluate } from '@/lib/evaluation/fallback'
-import { GEMINI_MODEL, getGeminiClient, withTimeout } from '@/lib/gemini'
-import {
-  buildEvaluationPrompt,
-  EVALUATION_SCHEMA,
-  validateEvaluationResponse,
-} from '@/lib/prompts/code-evaluation'
 import { createReviewCard } from '@/lib/data/reviews'
+import { evaluateCode } from '@/lib/evaluation/evaluate-code'
 import { prisma } from '@/lib/prisma'
 
 export interface SaveAttemptInput {
@@ -45,7 +39,9 @@ interface EvaluateAndSaveAttemptParams {
   exercise: {
     title: string
     description: string
-    evaluationRubric: Prisma.JsonValue
+    evaluationRubric: string
+    previewFixtureHtml?: string | null
+    targetSelectors?: string[]
   }
 }
 
@@ -122,86 +118,36 @@ export async function evaluateAndSaveAttempt(
     throw new Error(`Exercise not found for id ${params.exerciseId}`)
   }
 
-  try {
-    const prompt = buildEvaluationPrompt(params.exercise, params.code)
-    const client = getGeminiClient()
-    const model = client.getGenerativeModel({ model: GEMINI_MODEL })
-    const result = await withTimeout(
-      model.generateContent({
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: prompt }],
-          },
-        ],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema: EVALUATION_SCHEMA,
-        },
-      })
-    )
+  const evaluation = await evaluateCode({
+    code: params.code,
+    exercise: params.exercise,
+  })
+  const aiFeedback = buildStoredFeedback(evaluation.feedback, {
+    fallback: evaluation.fallback ?? false,
+    passed: evaluation.passed,
+    score: evaluation.score,
+    hint: evaluation.hint,
+  })
 
-    const parsedResponse = JSON.parse(result.response.text()) as unknown
-    const evaluation = validateEvaluationResponse(parsedResponse)
-    const aiFeedback = buildStoredFeedback(evaluation.feedback, {
-      fallback: false,
-      passed: evaluation.passed,
-      score: evaluation.score,
-      hint: evaluation.hint,
-    })
-
-    await prisma.attempt.create({
-      data: {
-        exerciseId: params.exerciseId,
-        lessonId: exerciseRecord.lessonId,
-        userId: user?.id ?? null,
-        code: params.code,
-        passed: evaluation.passed,
-        aiScore: evaluation.score,
-        aiFeedback,
-      },
-    })
-
-    if (evaluation.passed && user?.id) {
-      await triggerFirstLessonCompletionReviewCard(user.id, params.exerciseId)
-    }
-
-    return {
+  await prisma.attempt.create({
+    data: {
+      exerciseId: params.exerciseId,
+      lessonId: exerciseRecord.lessonId,
+      userId: user?.id ?? null,
+      code: params.code,
       passed: evaluation.passed,
       aiScore: evaluation.score,
       aiFeedback,
-    }
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'Unknown evaluation error'
-    const fallbackResult = fallbackEvaluate(params.code, params.exercise.evaluationRubric)
-    const aiFeedback = buildStoredFeedback(fallbackResult.feedback, {
-      fallback: true,
-      passed: fallbackResult.passed,
-      score: fallbackResult.score,
-      hint: fallbackResult.hint,
-      error: errorMessage,
-    })
+    },
+  })
 
-    await prisma.attempt.create({
-      data: {
-        exerciseId: params.exerciseId,
-        lessonId: exerciseRecord.lessonId,
-        userId: user?.id ?? null,
-        code: params.code,
-        passed: fallbackResult.passed,
-        aiScore: fallbackResult.score,
-        aiFeedback,
-      },
-    })
+  if (evaluation.passed && user?.id) {
+    await triggerFirstLessonCompletionReviewCard(user.id, params.exerciseId)
+  }
 
-    if (fallbackResult.passed && user?.id) {
-      await triggerFirstLessonCompletionReviewCard(user.id, params.exerciseId)
-    }
-
-    return {
-      passed: fallbackResult.passed,
-      aiScore: fallbackResult.score,
-      aiFeedback,
-    }
+  return {
+    passed: evaluation.passed,
+    aiScore: evaluation.score,
+    aiFeedback,
   }
 }

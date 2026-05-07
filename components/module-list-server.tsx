@@ -15,11 +15,13 @@ export async function ModuleListServer({ userId }: ModuleListServerProps) {
   ]);
 
   // Shape the data for the client component — only what it needs
-  const moduleData = modules.map((module) => ({
+  // Module N is locked until module N-1's capstone is passed
+  const moduleData = modules.map((module, index) => ({
     id: module.id,
     slug: module.slug,
     title: module.title,
     color: module.color,
+    isLocked: index > 0 && !capstonePassedSet.has(modules[index - 1].id),
     lessons: module.lessons.map((lesson) => ({
       id: lesson.id,
       slug: lesson.slug,

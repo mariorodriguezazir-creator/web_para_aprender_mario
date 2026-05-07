@@ -20,29 +20,31 @@ model Module {
 }
 
 model Lesson {
-  id          String      @id @default(cuid())
+  id          String       @id @default(cuid())
   moduleId    String
-  slug        String      @unique
+  slug        String       @unique
   title       String
   order       Int
   theory      String
   attempts    Attempt[]
   exercises   Exercise[]
-  module      Module      @relation(fields: [moduleId], references: [id])
+  module      Module       @relation(fields: [moduleId], references: [id])
   reviewCards ReviewCard[]
 }
 
 model Exercise {
-  id               String       @id @default(cuid())
-  lessonId         String
-  type             ExerciseType
-  order            Int
-  title            String
-  description      String
-  starterCode      String
-  evaluationRubric String
-  attempts         Attempt[]
-  lesson           Lesson       @relation(fields: [lessonId], references: [id])
+  id                 String       @id @default(cuid())
+  lessonId           String
+  type               ExerciseType
+  order              Int
+  title              String
+  description        String
+  starterCode        String
+  evaluationRubric   String
+  previewFixtureHtml String?      @db.Text
+  targetSelectors    String[]     @default([])
+  attempts           Attempt[]
+  lesson             Lesson       @relation(fields: [lessonId], references: [id])
 }
 
 model Attempt {
@@ -74,20 +76,26 @@ model BlockEvent {
 }
 
 model ReviewCard {
-  id           String    @id @default(cuid())
-  userId       String
-  lessonId     String
-  repetitions  Int       @default(0)
-  interval     Int       @default(1)
-  easeFactor   Float     @default(2.5)
-  nextReviewAt DateTime  @default(now())
-  lastReviewAt DateTime?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  lesson       Lesson    @relation(fields: [lessonId], references: [id])
+  id                     String    @id @default(cuid())
+  userId                 String
+  lessonId               String
+  repetitions            Int       @default(0)
+  interval               Int       @default(1)
+  easeFactor             Float     @default(2.5)
+  nextReviewAt           DateTime  @default(now())
+  lastReviewAt           DateTime?
+  dominated              Boolean   @default(false)
+  dominatedAt            DateTime?
+  successfulReviewStreak Int       @default(0)
+  lastReviewedExerciseId String?
+  lastReviewQuality      Int?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+  lesson                 Lesson    @relation(fields: [lessonId], references: [id])
 
   @@unique([userId, lessonId])
   @@index([userId, nextReviewAt])
+  @@index([userId, dominated, nextReviewAt])
 }
 
 model Capstone {

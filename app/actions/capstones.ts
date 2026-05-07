@@ -1,6 +1,7 @@
 'use server'
 
 import { type Capstone, type CapstoneAttempt, Prisma } from '@prisma/client'
+import { revalidatePath } from 'next/cache'
 
 import {
   clearBlock,
@@ -161,6 +162,7 @@ export async function evaluateCapstone(
 
   if (normalizedResult.passed) {
     await clearBlock(user.id, { capstoneId: capstone.id })
+    revalidatePath('/', 'layout')
   } else {
     const consecutiveFailures = await getConsecutiveFailures(user.id, {
       capstoneId: capstone.id,

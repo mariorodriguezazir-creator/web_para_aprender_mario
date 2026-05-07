@@ -9,6 +9,8 @@ interface ExerciseSeed {
   description: string;
   starterCode: string;
   evaluationRubric: string;
+  previewFixtureHtml?: string;
+  targetSelectors?: string[];
 }
 
 interface LessonSeed {
@@ -22,6 +24,82 @@ interface LessonSeed {
 function rubric(checks: string[], hints: string[]): string {
   return JSON.stringify({ checks, hints });
 }
+
+const cssPreviewFixtures: Record<
+  string,
+  { previewFixtureHtml: string; targetSelectors: string[] }
+> = {
+  selectors: {
+    previewFixtureHtml:
+      '<main><h1 class="titulo">Fundamentos CSS</h1><p id="destacado">Texto destacado</p><nav><a href="#">Inicio</a><a href="#">Lecciones</a></nav></main>',
+    targetSelectors: ['.titulo', '#destacado', 'nav a'],
+  },
+  color: {
+    previewFixtureHtml:
+      '<main class="surface"><section class="card"><h1>Paleta DevLearn</h1><p>Texto de muestra</p><button>Acción</button></section></main>',
+    targetSelectors: ['body', '.card', 'button'],
+  },
+  'box-model': {
+    previewFixtureHtml:
+      '<main class="container"><article class="card"><span class="badge">CSS</span><h2>Tarjeta de perfil</h2><p>Contenido de ejemplo para observar padding, borde y margen.</p></article></main>',
+    targetSelectors: ['.container', '.card', '.badge'],
+  },
+  flexbox: {
+    previewFixtureHtml:
+      '<main><nav class="nav"><a href="#">Inicio</a><a href="#">Cursos</a><a href="#">Perfil</a></nav><section class="cards"><article class="card">HTML</article><article class="card">CSS</article><article class="card">JS</article></section><div class="toolbar"><button>Guardar</button><button>Publicar</button></div><div class="grid"><span>Uno</span><span>Dos</span><span>Tres</span></div></main>',
+    targetSelectors: ['.nav', '.cards', '.toolbar', '.grid'],
+  },
+  grid: {
+    previewFixtureHtml:
+      '<main class="dashboard"><aside>Menú</aside><section class="layout"><article class="main">Contenido principal</article><article>Secundario</article><article>Extra</article></section></main>',
+    targetSelectors: ['.dashboard', '.layout', '.main'],
+  },
+  responsive: {
+    previewFixtureHtml:
+      '<main><section class="cards"><article>Uno</article><article>Dos</article><article>Tres</article></section><section class="panel">Texto responsivo</section></main>',
+    targetSelectors: ['.cards', '.panel'],
+  },
+  animations: {
+    previewFixtureHtml:
+      '<main><button class="button">Continuar</button><article class="card">Tarjeta animada</article></main>',
+    targetSelectors: ['.button', '.card'],
+  },
+  'tipografia-avanzada': {
+    previewFixtureHtml:
+      '<main><h1>Tipografía avanzada</h1><p>Un párrafo con suficiente texto para revisar familia, tamaño y line-height.</p></main>',
+    targetSelectors: ['body', 'p'],
+  },
+  'posicionamiento-avanzado': {
+    previewFixtureHtml:
+      '<main><nav class="nav">Navegación sticky</nav><section class="modal"><div class="child">Centro</div></section></main>',
+    targetSelectors: ['.nav', '.modal', '.child'],
+  },
+  'variables-css': {
+    previewFixtureHtml:
+      '<main><section class="card"><h1>Variables CSS</h1><p>Texto con tokens reutilizables</p></section></main>',
+    targetSelectors: ['body', '.card'],
+  },
+  'pseudo-clases-elementos': {
+    previewFixtureHtml:
+      '<main><table><tr><td>Fila 1</td></tr><tr><td>Fila 2</td></tr></table><button class="btn">Siguiente</button><label class="required">Email</label></main>',
+    targetSelectors: ['tr', '.btn', 'label.required'],
+  },
+  'arquitectura-css-bem': {
+    previewFixtureHtml:
+      '<main><article class="card"><h2 class="card__title card__title--highlighted">Título</h2></article><nav><a class="nav-item-link-active" href="#">Activo</a></nav><button class="button button--primary">Comprar</button></main>',
+    targetSelectors: ['.card', '.card__title--highlighted', '.nav-item-link-active', '.button'],
+  },
+  'dark-mode-css': {
+    previewFixtureHtml:
+      '<main data-theme="dark"><section class="card"><h1>Modo oscuro</h1><p>Contraste y tema</p></section></main>',
+    targetSelectors: ['body', '[data-theme="dark"]', '.card'],
+  },
+  'css-moderno': {
+    previewFixtureHtml:
+      '<main><aside class="sidebar"><nav class="menu">Menú</nav></aside><form><input required /></form><section class="card">CSS moderno</section></main>',
+    targetSelectors: ['.sidebar', '.menu', 'form', 'input', '.card'],
+  },
+};
 
 const lessons: LessonSeed[] = [
   {
@@ -750,7 +828,10 @@ export async function seedCss(): Promise<void> {
           order: lesson.order,
           theory: lesson.theory,
           exercises: {
-            create: lesson.exercises,
+            create: lesson.exercises.map((exercise) => ({
+              ...cssPreviewFixtures[lesson.slug],
+              ...exercise,
+            })),
           },
         })),
       },

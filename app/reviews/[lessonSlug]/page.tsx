@@ -1,7 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 
 import { ReviewSession } from '@/components/reviews/ReviewSession'
-import { getReviewCardByLesson } from '@/lib/data/reviews'
+import { getReviewCardByLesson, selectReviewExercise } from '@/lib/data/reviews'
 import { prisma } from '@/lib/prisma'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 
@@ -42,7 +42,9 @@ export default async function ReviewSessionPage({ params }: ReviewSessionPagePro
     redirect('/reviews')
   }
 
-  const exercise = lesson.exercises[Math.floor(Math.random() * lesson.exercises.length)]
+  const exercisesWithCode = lesson.exercises.filter((e) => e.starterCode.trim() !== '')
+  const exercisePool = exercisesWithCode.length > 0 ? exercisesWithCode : lesson.exercises
+  const exercise = selectReviewExercise(exercisePool, reviewCard)
 
   return (
     <section className="mx-auto w-full max-w-5xl space-y-6">
@@ -54,7 +56,7 @@ export default async function ReviewSessionPage({ params }: ReviewSessionPagePro
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-50">{lesson.title}</h1>
           <p className="mt-2 text-sm text-slate-400">{lesson.module.title}</p>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">
-            Elegimos un ejercicio al azar de esta lección para activar memoria de recuperación.
+            Elegimos un ejercicio de esta lección priorizando variedad después de repasos buenos.
             Cuando termines, calificá qué tan bien lo recordaste para recalcular la próxima fecha.
           </p>
         </header>

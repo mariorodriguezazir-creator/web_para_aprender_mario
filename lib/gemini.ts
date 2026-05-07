@@ -1,6 +1,6 @@
 import { GoogleGenerativeAI } from '@google/generative-ai'
 
-export const GEMINI_MODEL = 'gemini-2.5-flash'
+export const GEMINI_MODEL = 'gemini-3-flash-preview'
 const GEMINI_TIMEOUT_MS = 10_000
 
 let geminiClient: GoogleGenerativeAI | null = null

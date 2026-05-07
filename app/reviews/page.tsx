@@ -1,7 +1,11 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
-import { getReviewQueue, type ReviewCardWithLesson } from '@/lib/data/reviews'
+import {
+  getDominatedReviewCards,
+  getReviewQueue,
+  type ReviewCardWithLesson,
+} from '@/lib/data/reviews'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 
 function formatReviewDate(date: Date) {
@@ -57,8 +61,12 @@ export default async function ReviewsPage() {
     redirect('/auth/login?redirectTo=/reviews')
   }
 
-  const queue = await getReviewQueue(user.id)
+  const [queue, dominatedCards] = await Promise.all([
+    getReviewQueue(user.id),
+    getDominatedReviewCards(user.id),
+  ])
   const moduleGroups = groupQueueByModule(queue)
+  const dominatedGroups = groupQueueByModule(dominatedCards)
 
   return (
     <section className="mx-auto flex min-h-full w-full max-w-5xl items-start justify-center">
@@ -177,6 +185,69 @@ export default async function ReviewsPage() {
             ))}
           </div>
         )}
+
+        {dominatedCards.length > 0 ? (
+          <section className="space-y-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 shadow-sm">
+            <header className="border-b border-emerald-500/20 pb-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                Dominados
+              </p>
+              <h2 className="mt-1 text-xl font-semibold text-slate-50">
+                Fundamentos que ya retiraste del repaso automático
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-emerald-100/80">
+                Podés repasarlos manualmente cuando quieras; una calificación baja los vuelve a
+                incorporar a la cola automática.
+              </p>
+            </header>
+
+            <div className="space-y-5">
+              {dominatedGroups.map(({ module, cards }) => (
+                <div key={module.id} className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className="inline-block h-3 w-3 rounded-full"
+                      style={{ backgroundColor: module.color }}
+                    />
+                    <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-300">
+                      {module.title}
+                    </h3>
+                  </div>
+
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {cards.map((card) => (
+                      <article
+                        key={card.id}
+                        className="rounded-xl border border-emerald-500/20 bg-slate-900/70 p-4"
+                      >
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                              Dominado
+                            </p>
+                            <h4 className="mt-1 text-base font-semibold text-slate-50">
+                              {card.lesson.title}
+                            </h4>
+                            <p className="mt-1 text-xs text-slate-400">
+                              Último repaso: {formatLastReview(card.lastReviewAt)}
+                            </p>
+                          </div>
+
+                          <Link
+                            href={`/reviews/${card.lesson.slug}`}
+                            className="inline-flex items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/15"
+                          >
+                            Repasar
+                          </Link>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </div>
     </section>
   )

@@ -11,6 +11,7 @@ interface ModuleData {
   slug: string
   title: string
   color: string
+  isLocked: boolean
   lessons: {
     id: string
     slug: string
@@ -99,6 +100,8 @@ export function ModuleListClient({
             : false
           const capstonePassed = capstonePassedSet.has(module.id)
 
+          const { isLocked } = module
+
           const capstoneState = !completedAllLessons
             ? {
                 label: 'Capstone bloqueado 🔒',
@@ -137,34 +140,44 @@ export function ModuleListClient({
               {/* Module header button */}
               <button
                 type="button"
-                onClick={() => toggleModule(module.slug)}
-                aria-expanded={isOpen}
-                className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-semibold uppercase tracking-wide transition-colors hover:bg-slate-700/50 ${
-                  isActiveModule ? 'text-slate-100' : 'text-slate-400 hover:text-slate-200'
+                onClick={() => !isLocked && toggleModule(module.slug)}
+                aria-expanded={isLocked ? undefined : isOpen}
+                disabled={isLocked}
+                title={isLocked ? 'Completá el capstone del módulo anterior para desbloquear' : undefined}
+                className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-semibold uppercase tracking-wide transition-colors ${
+                  isLocked
+                    ? 'cursor-not-allowed text-slate-600'
+                    : isActiveModule
+                      ? 'text-slate-100 hover:bg-slate-700/50'
+                      : 'text-slate-400 hover:bg-slate-700/50 hover:text-slate-200'
                 }`}
               >
                 <span
                   className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: module.color }}
+                  style={{ backgroundColor: isLocked ? '#374151' : module.color }}
                 />
                 <span className="min-w-0 flex-1 truncate">{module.title}</span>
-                {/* Chevron icon */}
-                <svg
-                  className={`h-3.5 w-3.5 shrink-0 text-slate-500 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180' : ''
-                  }`}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
+                {isLocked ? (
+                  <span className="shrink-0 text-xs text-slate-600" aria-label="Módulo bloqueado">🔒</span>
+                ) : (
+                  /* Chevron icon */
+                  <svg
+                    className={`h-3.5 w-3.5 shrink-0 text-slate-500 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    aria-hidden="true"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                )}
               </button>
 
-              {/* Collapsible content */}
-              {isOpen && (
+              {/* Collapsible content — hidden when module is locked */}
+              {!isLocked && isOpen && (
                 <div className="overflow-hidden">
                   <ul className="space-y-0.5 pl-4 pt-0.5">
                     {module.lessons.map((lesson) => {

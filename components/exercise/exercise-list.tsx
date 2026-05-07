@@ -9,6 +9,8 @@ interface Exercise {
   description: string
   starterCode: string
   evaluationRubric: string
+  previewFixtureHtml?: string | null
+  targetSelectors?: string[]
 }
 
 interface ExerciseListProps {
