@@ -69,6 +69,40 @@ const STATE_MESSAGE: Record<ExerciseState, string> = {
   failed: 'Todavía no pasa la validación. Revisá la consigna e intentá otra vez.',
 }
 
+function formatHtmlScaffold(html?: string | null): string {
+  const trimmedHtml = html?.trim()
+
+  if (!trimmedHtml) return ''
+
+  let depth = 0
+
+  return trimmedHtml
+    .replace(/></g, '>\n<')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      if (line.startsWith('</')) {
+        depth = Math.max(depth - 1, 0)
+      }
+
+      const formattedLine = `${'  '.repeat(depth)}${line}`
+      const openingTag = line.match(/^<([a-z0-9-]+)(?=\s|>)/i)?.[1]
+      const isClosingTag = line.startsWith('</')
+      const isSelfClosingTag = line.endsWith('/>')
+      const closesOnSameLine = openingTag
+        ? new RegExp(`</${openingTag}>`, 'i').test(line)
+        : false
+
+      if (openingTag && !isClosingTag && !isSelfClosingTag && !closesOnSameLine) {
+        depth += 1
+      }
+
+      return formattedLine
+    })
+    .join('\n')
+}
+
 interface WorkerMessage {
   type?: string
   data?: unknown
@@ -84,6 +118,8 @@ export interface CodeExerciseClientProps {
     description: string
     starterCode: string
     evaluationRubric: string
+    previewFixtureHtml?: string | null
+    targetSelectors?: string[]
   }
   moduleSlug: string
   lessonId: string
@@ -162,6 +198,12 @@ export function CodeExerciseClient({
   const language = getLanguage(moduleSlug)
   const isJsModule = language === 'javascript'
   const isHtmlOrCss = language === 'html' || language === 'css'
+  const isCssModule = language === 'css'
+  const htmlScaffold = formatHtmlScaffold(exercise.previewFixtureHtml)
+  const selectorReference = (exercise.targetSelectors ?? []).filter(
+    (selector) => selector.trim().length > 0
+  )
+  const shouldShowCssContext = isCssModule && (htmlScaffold || selectorReference.length > 0)
 
   const cleanupWorker = useCallback(() => {
     if (timeoutRef.current !== null) {
@@ -311,6 +353,8 @@ export function CodeExerciseClient({
           title: exercise.title,
           description: exercise.description,
           evaluationRubric: exercise.evaluationRubric,
+          previewFixtureHtml: exercise.previewFixtureHtml,
+          targetSelectors: exercise.targetSelectors,
         },
       })
 
@@ -394,9 +438,51 @@ export function CodeExerciseClient({
         />
       </div>
 
+      {shouldShowCssContext ? (
+        <section className="mb-4 rounded-lg border border-cyan-500/30 bg-slate-950/70 p-4">
+          <div className="mb-3 space-y-1">
+            <h4 className="text-sm font-semibold text-slate-100">
+              HTML disponible para este CSS
+            </h4>
+            <p className="text-xs leading-5 text-slate-400">
+              Usá esta estructura como mapa: tu CSS se aplica sobre este HTML de la vista
+              previa. No tenés que escribir este HTML, solo apuntar bien los selectores.
+            </p>
+          </div>
+
+          {htmlScaffold ? (
+            <pre className="max-h-56 overflow-auto rounded-lg border border-slate-800 bg-slate-900 p-3 text-xs leading-5 text-slate-200">
+              <code>{htmlScaffold}</code>
+            </pre>
+          ) : null}
+
+          {selectorReference.length > 0 ? (
+            <div className="mt-3">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-cyan-200">
+                Selectores útiles
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {selectorReference.map((selector) => (
+                  <li key={selector}>
+                    <code className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-xs text-cyan-100">
+                      {selector}
+                    </code>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
       {isHtmlOrCss ? (
         <div className="mb-4">
-          <HtmlPreview code={code} moduleSlug={moduleSlug} />
+          <HtmlPreview
+            code={code}
+            moduleSlug={moduleSlug}
+            previewFixtureHtml={exercise.previewFixtureHtml ?? undefined}
+            targetSelectors={exercise.targetSelectors ?? []}
+          />
         </div>
       ) : null}
 
