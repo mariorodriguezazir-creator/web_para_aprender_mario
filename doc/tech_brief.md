@@ -1,5 +1,5 @@
 # docs/tech_brief.md
-<!-- version: 1.1.0 | date: 2026-04-06 | project: DevLearn Platform -->
+<!-- version: 1.2.0 | date: 2026-06-16 | project: DevLearn Platform -->
 
 ## Stack
 | Layer | Technology | Version | Rationale |
@@ -113,6 +113,14 @@ model ReviewCard {
   lastReviewAt DateTime?
   updatedAt    DateTime @updatedAt
 }
+
+model ChatRateLimit {
+  id        String   @id @default(cuid())
+  userId    String
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
 ```
 
 ## SM-2 Quality Mapping
@@ -158,6 +166,11 @@ model ReviewCard {
 - Context: Combat Ebbinghaus forgetting curve
 - Decision: SM-2 (sm-2-ts npm) for v1; FSRS upgrade path for v2
 
+### ADR-8: Chat Rate Limiting (Server + Client)
+- Context: Prevent Gemini API abuse and cost overrun
+- Decision: Dual-layer rate limiting — server-side (Prisma ChatRateLimit table, 20 msgs/hour) + client-side (useRateLimit hook)
+- Consequences: Protects against runaway costs; server-side is authoritative, client-side is UX optimization
+
 ## Performance Targets
 | Metric | Target |
 |---|---|
@@ -172,10 +185,9 @@ model ReviewCard {
 ## Tech Debt
 | Item | Destination |
 |---|---|
-| No auth system | prd.md out-of-scope (v2) |
 | Monaco ~2MB bundle | Mitigated via dynamic import |
 | SM-2 → FSRS upgrade | Could in prd.md; ADR-7 documents path |
-| No zod on API routes | Add in Epic-4 implementation |
+| No zod on API routes | Add in future enhancement |
 
 ## Rollback Plan
 - Trigger: Prisma migration failure or Supabase data corruption
@@ -221,3 +233,4 @@ Required files: package.json · prisma/schema.prisma · .env.local.example
 |---|---|---|
 | 1.0.0 | 2026-04-06 | Initial |
 | 1.1.0 | 2026-04-06 | Added DB schema, SM-2, ADR-6/7, BlockEvent/ReviewCard models |
+| 1.2.0 | 2026-06-16 | Added ChatRateLimit model, ADR-8 (rate limiting), removed auth from tech debt |

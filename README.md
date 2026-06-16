@@ -28,6 +28,7 @@ Plataforma web de aprendizaje de programación, diseñada para un flujo **práct
 - **SM-2 Spaced Repetition** — lecciones resurgen en intervalos calculados para combatir el olvido
 - **Review queue** — dashboard de lecciones pendientes de repaso
 - **Live preview** — HTML/CSS con preview en tiempo real, JS con consola embebida
+- **Chat rate limiting** — 20 mensajes por hora por usuario (server-side + client-side)
 
 ## Módulos de contenido
 
@@ -66,9 +67,15 @@ lib/
 └── utils/sm2.ts      # Algoritmo SM-2 de repetición espaciada
 
 prisma/
-├── schema.prisma     # Modelos: User, Module, Lesson, Exercise, Attempt, BlockEvent, etc.
+├── schema.prisma     # Modelos: User, Module, Lesson, Exercise, Attempt, BlockEvent, ChatRateLimit, etc.
 ├── migrations/       # Historial de migraciones
 └── seeds/            # Seeds por módulo (html, css, js, react, nextjs, etc.)
+
+doc/
+├── prd.md            # Product Requirements Document (v4.0.0)
+├── tech_brief.md     # Arquitectura técnica y ADRs
+├── test_strategy.md  # Estrategia de testing
+└── requeriments/     # Especificaciones detalladas
 ```
 
 ## Requisitos previos
@@ -157,3 +164,15 @@ Fix: reemplazar con credenciales reales de Supabase. Asegurarse que la contrase�
 ### Monaco Editor no carga
 
 El editor usa lazy loading. Verificar que `components/editor/monaco-editor-wrapper.tsx` usa `dynamic` con `{ ssr: false }`.
+
+### Chat rate limit excedido (429)
+
+El chatbot tiene un límite de 20 mensajes por hora por usuario. Si se excede, el servidor responde con 429. El cliente también muestra un mensaje de cooldown. Ajustar en `lib/hooks/useRateLimit.ts` y `app/api/chat/route.ts`.
+
+## Documentación adicional
+
+Ver [`doc/`](doc/) para:
+- [`prd.md`](doc/prd.md) — Product Requirements Document completo
+- [`tech_brief.md`](doc/tech_brief.md) — Arquitectura técnica, ADRs, schema
+- [`test_strategy.md`](doc/test_strategy.md) — Estrategia de testing
+- [`requeriments/`](doc/requeriments/) — Especificaciones de módulos

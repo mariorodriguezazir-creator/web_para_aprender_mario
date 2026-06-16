@@ -1,5 +1,5 @@
 # docs/prd.md
-<!-- version: 4.0.0 | date: 2026-04-10 | project: DevLearn Platform -->
+<!-- version: 4.1.0 | date: 2026-06-16 | project: DevLearn Platform -->
 
 ## Summary
 DevLearn is a single-user, full-stack web learning platform that teaches HTML, CSS,
@@ -44,6 +44,7 @@ must address this architecturally.
 - Cooldown countdown timer visible during block
 - AI chatbot aware of failure context
 - Exercise history with AI feedback
+- Chat rate limiting (20 messages/hour per user, server-side + client-side)
 
 ### Could
 - Keyboard shortcuts (Ctrl+Enter = evaluate)

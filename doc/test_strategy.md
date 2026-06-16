@@ -1,5 +1,5 @@
 # docs/test_strategy.md
-<!-- version: 1.1.0 | date: 2026-04-06 | project: DevLearn Platform -->
+<!-- version: 1.2.0 | date: 2026-06-16 | project: DevLearn Platform -->
 
 ## Unit Tests — Coverage Targets
 - Next.js components: 85% (React Testing Library)
@@ -33,6 +33,8 @@
 - iframe sandbox attribute present on live preview (DOM assertion)
 - Chat input with script injection: `<script>alert(1)</script>` → stripped server-side
 - POST /api/attempt with active block → returns 423 Locked
+- Chat rate limit: 21st message within 1 hour → returns 429 Too Many Requests
+- ChatRateLimit table correctly prunes entries older than 1 hour
 
 ## Performance Tests
 - LCP < 2.5s on first load (Vercel Analytics)
@@ -59,3 +61,4 @@
 |---|---|---|
 | 1.0.0 | 2026-04-06 | Initial |
 | 1.1.0 | 2026-04-06 | Added SM-2 unit tests (100% coverage), failure block unit tests |
+| 1.2.0 | 2026-06-16 | Added chat rate limiting security tests (429 response, pruning) |
