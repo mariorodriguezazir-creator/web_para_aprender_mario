@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { MessageSquare, X } from 'lucide-react'
 
 import { useRateLimit } from '@/lib/hooks/useRateLimit'
 import type { ChatContextType, ChatMessage as ChatMessageType } from '@/lib/types/chat'
@@ -253,14 +254,16 @@ export default function ChatWidget({ context, userId }: ChatWidgetProps) {
       <button
         type="button"
         onClick={() => setIsOpen((currentValue) => !currentValue)}
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-cyan-600 text-white shadow-lg transition-all hover:bg-cyan-500"
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-cyan-600 to-cyan-500 text-white shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:scale-110 active:scale-95 hover:shadow-cyan-500/35 border border-cyan-400/20"
         aria-label={isOpen ? 'Cerrar chat' : 'Abrir chat'}
         aria-expanded={isOpen}
         aria-controls="chat-panel"
       >
-        <span aria-hidden="true" className="text-xl leading-none">
-          {isOpen ? '✕' : '💬'}
-        </span>
+        {isOpen ? (
+          <X className="h-6 w-6 transition-transform duration-300 rotate-90" />
+        ) : (
+          <MessageSquare className="h-6 w-6 transition-transform duration-300" />
+        )}
       </button>
 
       {isOpen ? (

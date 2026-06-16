@@ -1,0 +1,39 @@
+# openspec/config.yaml
+# Spec-Driven Development (SDD) Bootstrap Configuration
+
+project:
+  name: web_para_aprender_mario
+  workspace: "C:\\Users\\Usuario\\Desktop\\web_para_aprender2.0"
+  description: "DevLearn - fullstack practice-first coding education platform featuring embedded Monaco IDE, sandbox live preview, spaced repetition reviews, failure blocks, and Gemini AI evaluations."
+
+stack:
+  framework: "Next.js 15.5.15 (App Router, React 19)"
+  language: "TypeScript 5.x"
+  styling: "Tailwind CSS v4"
+  database: "Supabase PostgreSQL (Prisma 6.19.3 ORM)"
+  auth: "Supabase Auth with SSR Cookie Helpers (@supabase/ssr)"
+  ai_evaluator: "Gemini 3.1 Pro"
+  ai_chatbot: "Gemini 2.5 Flash"
+  editor: "Monaco Editor"
+
+sdd:
+  mode: hybrid
+  delivery_strategy: ask-on-risk
+  chain_strategy: feature-branch-chain
+  strict_tdd: false
+  reason: "No runnable test runner is installed in the project root. doc/test_strategy.md documents planned testing with Vitest, Supertest, and Playwright, but no active framework is configured in package.json."
+
+testing:
+  capabilities:
+    test_runner: null
+    test_command: null
+    test_layers:
+      unit: "Vitest + React Testing Library (Planned)"
+      integration: "Supertest + Prisma test DB (Planned)"
+      e2e: "Playwright (Planned)"
+    linter: "eslint"
+    lint_command: "npm run lint"
+    type_checker: "typescript"
+    type_check_command: "npx tsc --noEmit"
+    formatter: null
+    formatter_command: null

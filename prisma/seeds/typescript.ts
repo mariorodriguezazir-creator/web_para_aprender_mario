@@ -74,7 +74,7 @@ const lessons: LessonSeed[] = [
         description:
           "Escribí variables con tipos explícitos para un nombre, una edad y un estado activo, y agregá una función que no devuelva valor.",
         starterCode:
-          "const studentName: string = 'Mario';\nconst age: number = 25;\nconst isActive: boolean = true;\n\nfunction printSummary(name: string, years: number, active: boolean): void {\n  console.log(name, years, active);\n}",
+          "",
         evaluationRubric: rubric(
           [
             "Declara variables tipadas con string, number y boolean",
@@ -138,7 +138,7 @@ const lessons: LessonSeed[] = [
         description:
           "Escribí código que declare una constante PI, otra constante con un modo de entorno y una función que consuma esos valores sin repetir tipos innecesarios.",
         starterCode:
-          "const PI = 3.14159;\nconst mode = 'strict';\n\nfunction describeEnvironment() {\n  return `PI=${PI}, mode=${mode}`;\n}",
+          "",
         evaluationRubric: rubric(
           [
             "Crea una constante numérica usando inferencia",
@@ -204,7 +204,7 @@ const lessons: LessonSeed[] = [
         description:
           "Escribí una función que reciba un id como string o number y siempre devuelva un string listo para mostrar.",
         starterCode:
-          "function formatId(id: string | number): string {\n  return String(id);\n}",
+          "",
         evaluationRubric: rubric(
           [
             "Define un parámetro union string | number",
@@ -269,7 +269,7 @@ const lessons: LessonSeed[] = [
         description:
           "Escribí una interfaz User con id y name, y usala para tipar una función que reciba un usuario y devuelva un saludo.",
         starterCode:
-          "interface User {\n  id: number;\n  name: string;\n}\n\nfunction greetUser(user: User): string {\n  return `Hola, ${user.name}`;\n}",
+          "",
         evaluationRubric: rubric(
           [
             "Define una interfaz User con las propiedades mínimas pedidas",
@@ -334,7 +334,7 @@ const lessons: LessonSeed[] = [
         description:
           "Escribí overloads para una función convert que reciba string y devuelva number, o reciba number y devuelva string.",
         starterCode:
-          "function convert(value: string): number;\nfunction convert(value: number): string;\nfunction convert(value: string | number): string | number {\n  return typeof value === 'string' ? Number(value) : String(value);\n}",
+          "",
         evaluationRubric: rubric(
           [
             "Define dos firmas públicas con tipos distintos",
@@ -398,7 +398,7 @@ const lessons: LessonSeed[] = [
         description:
           "Escribí una función genérica que reciba un array y devuelva el primer elemento o undefined si está vacío.",
         starterCode:
-          "function first<T>(arr: T[]): T | undefined {\n  return arr[0];\n}",
+          "",
         evaluationRubric: rubric(
           [
             "Define una función genérica first",
@@ -463,7 +463,7 @@ const lessons: LessonSeed[] = [
         description:
           "Creá una interfaz PaginatedResponse<T = string> con items, total y page, y usala en una constante tipada.",
         starterCode:
-          "interface PaginatedResponse<T = string> {\n  items: T[];\n  total: number;\n  page: number;\n}\n\nconst usersPage: PaginatedResponse<{ id: number; name: string }> = {\n  items: [{ id: 1, name: 'Mario' }],\n  total: 1,\n  page: 1,\n};",
+          "",
         evaluationRubric: rubric(
           [
             "Define una interfaz genérica con un parámetro de tipo",
@@ -528,7 +528,7 @@ const lessons: LessonSeed[] = [
         description:
           "Escribí un tipo basado en Record para guardar puntajes por nombre de estudiante y usalo en una constante.",
         starterCode:
-          "type ScoreBoard = Record<string, number>;\n\nconst scores: ScoreBoard = {\n  Mario: 95,\n  Ana: 88,\n};",
+          "",
         evaluationRubric: rubric(
           [
             "Define un Record con keys string y values number",
@@ -594,7 +594,7 @@ const lessons: LessonSeed[] = [
         description:
           "Definí tipos Cat y Dog, luego escribí una función isCat(pet) que use un predicado de tipo para distinguirlos.",
         starterCode:
-          "type Cat = { meow: () => void };\ntype Dog = { bark: () => void };\n\nfunction isCat(pet: Cat | Dog): pet is Cat {\n  return 'meow' in pet;\n}",
+          "",
         evaluationRubric: rubric(
           [
             "Declara un predicado de tipo con 'pet is Cat'",
@@ -658,7 +658,7 @@ const lessons: LessonSeed[] = [
         description:
           "Escribí un enum Status con los estados Todo, InProgress y Done, y además un literal type Theme con 'light' y 'dark'.",
         starterCode:
-          "enum Status {\n  Todo,\n  InProgress,\n  Done,\n}\n\ntype Theme = 'light' | 'dark';",
+          "",
         evaluationRubric: rubric(
           [
             "Define el enum Status con tres miembros",
@@ -723,7 +723,7 @@ const lessons: LessonSeed[] = [
         description:
           "Escribí dos archivos conceptuales: uno que exporte un tipo y una función, y otro que los importe correctamente usando import type para el tipo.",
         starterCode:
-          "// math.ts\nexport type Operation = 'sum';\n\nexport function sum(a: number, b: number): number {\n  return a + b;\n}\n\n// app.ts\nimport type { Operation } from './math';\nimport { sum } from './math';\n\nconst operation: Operation = 'sum';\nconsole.log(operation, sum(2, 3));",
+          "",
         evaluationRubric: rubric(
           [
             "Exporta al menos un tipo y un valor desde un módulo",
@@ -788,7 +788,7 @@ const lessons: LessonSeed[] = [
         description:
           "Escribí un objeto TypeScript que represente una configuración base con target, module, strict, noEmit e include para un proyecto real.",
         starterCode:
-          "const tsconfig = {\n  compilerOptions: {\n    target: 'ES2022',\n    module: 'ESNext',\n    strict: true,\n    noEmit: true,\n  },\n  include: ['src/**/*.ts', 'src/**/*.tsx'],\n};",
+          "",
         evaluationRubric: rubric(
           [
             "Incluye compilerOptions con target, module, strict y noEmit",

@@ -918,7 +918,7 @@ export async function seedDatabases(): Promise<void> {
     data: {
       slug: "databases-basics",
       title: "Databases",
-      order: 11,
+      order: 9,
       color: "#336791",
       lessons: {
         create: lessons.map((lesson) => ({

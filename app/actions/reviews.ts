@@ -70,6 +70,15 @@ export async function evaluateForReview(
   | { success: true; score: number; feedback: string[]; hint?: string; passed: boolean }
   | { success: false; error: string }
 > {
+  const supabase = await createSupabaseServerClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) {
+    return { success: false, error: 'auth_required' }
+  }
+
   const exercise = await prisma.exercise.findUnique({
     where: { id: exerciseId },
     select: {

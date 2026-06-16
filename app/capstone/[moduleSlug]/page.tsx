@@ -34,10 +34,10 @@ export default async function CapstonePage({ params }: CapstonePageProps) {
   }
 
   const capstone = capstoneStatus.capstone
-  const module = capstone.module
-  const progress = await getProgress([module], user.id)
+  const moduleData = capstone.module
+  const progress = await getProgress([moduleData], user.id)
   const completedAllLessons = await hasCompletedAllLessons(moduleSlug, user.id, {
-    module,
+    module: moduleData,
     progress,
   })
 
@@ -84,10 +84,10 @@ export default async function CapstonePage({ params }: CapstonePageProps) {
   const chatContext: ChatContextType = {
     type: 'capstone',
     capstoneTitle: capstone.title,
-    moduleTitle: module.title,
-    moduleSlug: module.slug,
+    moduleTitle: moduleData.title,
+    moduleSlug: moduleData.slug,
     capstoneBrief: capstone.brief.slice(0, 2000),
-    language: capstone.language || module.title.toLowerCase(),
+    language: capstone.language || moduleData.title.toLowerCase(),
     recentAttempts: recentFailedAttempts.map((attempt) => ({
       exerciseId: capstone.id,
       passed: false,

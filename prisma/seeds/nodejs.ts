@@ -82,15 +82,7 @@ console.log('Este script corre en el servidor')`,
         title: "Imprime argumentos de línea de comandos",
         description:
           "Escribí un script desde cero que recorra los argumentos pasados por CLI e imprima cada uno con su índice.",
-        starterCode: `const args = process.argv.slice(2)
-
-if (args.length === 0) {
-  console.log('No se recibieron argumentos')
-} else {
-  args.forEach((arg, index) => {
-    console.log(index + 1 + ':', arg)
-  })
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa process.argv para leer argumentos de la terminal",
@@ -175,9 +167,7 @@ console.log(sum(2, 3))`,
         title: "Crea un módulo greet con ES Modules",
         description:
           "Escribí un módulo desde cero que exporte una función greet(name) usando sintaxis de ES modules.",
-        starterCode: `export function greet(name) {
-  return 'Hola, ' + name + '!'
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa export para exponer la función greet",
@@ -264,16 +254,7 @@ fs.readFile('./data/users.json', 'utf8', (error, content) => {
         title: "Crea un archivo de log con timestamp",
         description:
           "Escribí una función desde cero que genere un archivo de log con la fecha actual y un mensaje recibido.",
-        starterCode: `const fs = require('fs/promises')
-
-async function writeLog(message) {
-  const timestamp = new Date().toISOString()
-  const line = '[' + timestamp + '] ' + message + '\n'
-
-  await fs.writeFile('app.log', line, 'utf8')
-}
-
-writeLog('Servidor iniciado')`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa writeFile o appendFile para generar el log",
@@ -362,26 +343,7 @@ http.createServer((req, res) => {
         title: "Crea un servidor con routing por URL",
         description:
           "Escribí un servidor desde cero que responda distinto para /, /about y cualquier otra ruta.",
-        starterCode: `const http = require('http')
-
-const server = http.createServer((req, res) => {
-  if (req.url === '/') {
-    res.end('Home')
-    return
-  }
-
-  if (req.url === '/about') {
-    res.end('About')
-    return
-  }
-
-  res.statusCode = 404
-  res.end('Not Found')
-})
-
-server.listen(3000, () => {
-  console.log('Servidor escuchando en http://localhost:3000')
-})`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Lee req.url para decidir la respuesta",
@@ -477,16 +439,7 @@ app.listen = 3000`,
         title: "Crea una app Express mínima",
         description:
           "Implementá una aplicación Express desde cero con una ruta GET / que responda { message: \"Hello World\" }.",
-        starterCode: `const express = require('express')
-const app = express()
-
-app.get('/', (req, res) => {
-  res.json({ message: 'Hello World' })
-})
-
-app.listen(3000, () => {
-  console.log('Servidor Express listo en http://localhost:3000')
-})`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Crea una instancia de Express con express()",
@@ -563,16 +516,7 @@ app.listen(3000, () => {
         title: "Crea un middleware de autenticación",
         description:
           "Escribí un middleware que verifique la presencia del header Authorization y rechace la request con 401 si falta.",
-        starterCode: `function authMiddleware(req, res, next) {
-  const authorization = req.headers.authorization
-
-  if (!authorization) {
-    res.status(401).json({ error: 'Falta Authorization' })
-    return
-  }
-
-  next()
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Lee el header Authorization desde req.headers",
@@ -654,21 +598,7 @@ app.get('/products/:id', (req, res) => {
         title: "Diseña endpoints REST para /orders",
         description:
           "Escribí desde cero cuatro endpoints REST para /orders usando GET, POST, PUT y DELETE.",
-        starterCode: `app.get('/orders', (req, res) => {
-  res.json([])
-})
-
-app.post('/orders', (req, res) => {
-  res.status(201).json({ id: 1, ...req.body })
-})
-
-app.put('/orders/:id', (req, res) => {
-  res.json({ id: Number(req.params.id), ...req.body })
-})
-
-app.delete('/orders/:id', (req, res) => {
-  res.status(204).end()
-})`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Define los cuatro métodos HTTP pedidos sobre el recurso /orders",
@@ -770,52 +700,7 @@ app.put('/users/:id', (req, res) => {
         title: "Implementa CRUD completo para /tasks",
         description:
           "Escribí desde cero un CRUD para /tasks con validación básica de campos requeridos.",
-        starterCode: `const express = require('express')
-const app = express()
-
-app.use(express.json())
-
-const tasks = []
-
-app.get('/tasks', (req, res) => {
-  res.json(tasks)
-})
-
-app.post('/tasks', (req, res) => {
-  if (!req.body.title) {
-    res.status(400).json({ error: 'title es requerido' })
-    return
-  }
-
-  const task = { id: tasks.length + 1, title: req.body.title }
-  tasks.push(task)
-  res.status(201).json(task)
-})
-
-app.put('/tasks/:id', (req, res) => {
-  const taskId = Number(req.params.id)
-  const task = tasks.find((item) => item.id === taskId)
-
-  if (!task) {
-    res.status(404).json({ error: 'Task no encontrada' })
-    return
-  }
-
-  task.title = req.body.title ?? task.title
-  res.json(task)
-})
-
-app.delete('/tasks/:id', (req, res) => {
-  const index = tasks.findIndex((item) => item.id === Number(req.params.id))
-
-  if (index === -1) {
-    res.status(404).json({ error: 'Task no encontrada' })
-    return
-  }
-
-  tasks.splice(index, 1)
-  res.status(204).end()
-})`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Implementa al menos GET, POST, PUT y DELETE para /tasks",
@@ -899,18 +784,7 @@ app.use((err, req, res, next) => {
         title: "Crea AppError y middleware global",
         description:
           "Escribí una clase AppError y un middleware global que responda con status code y mensaje.",
-        starterCode: `class AppError extends Error {
-  constructor(message, statusCode) {
-    super(message)
-    this.statusCode = statusCode
-  }
-}
-
-app.use((err, req, res, next) => {
-  res.status(err.statusCode || 500).json({
-    error: err.message || 'Error interno del servidor',
-  })
-})`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Define una clase AppError con mensaje y statusCode",
@@ -993,13 +867,7 @@ module.exports = dbConfig`,
         title: "Crea un módulo config.ts",
         description:
           "Escribí un módulo centralizado que lea variables de entorno y exporte una configuración reutilizable.",
-        starterCode: `import 'dotenv/config'
-
-export const config = {
-  port: Number(process.env.PORT || 3000),
-  databaseUrl: process.env.DATABASE_URL || 'postgres://localhost:5432/app',
-  nodeEnv: process.env.NODE_ENV || 'development',
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Centraliza las variables de entorno en un solo módulo",
@@ -1085,16 +953,7 @@ describe('sum', () => {
         title: "Escribe tests para GET /users",
         description:
           "Escribí tests desde cero para un endpoint GET /users verificando status 200 y que el body sea un array.",
-        starterCode: `const request = require('supertest')
-
-describe('GET /users', () => {
-  it('responde 200 y devuelve un array', async () => {
-    const response = await request(app).get('/users')
-
-    expect(response.status).toBe(200)
-    expect(Array.isArray(response.body)).toBe(true)
-  })
-})`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa supertest o una estrategia equivalente para consultar el endpoint",
@@ -1175,18 +1034,7 @@ app.listen(PORT, () => {
         title: "Escribe un Dockerfile básico",
         description:
           "Escribí desde cero un Dockerfile simple para una app Node.js/Express preparada para producción.",
-        starterCode: `FROM node:20-alpine
-
-WORKDIR /app
-
-COPY package*.json ./
-RUN npm install
-
-COPY . .
-
-EXPOSE 3000
-
-CMD ["npm", "start"]`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa una imagen base válida de Node.js",
@@ -1208,7 +1056,7 @@ export async function seedNodejs(): Promise<void> {
     data: {
       slug: "nodejs-basics",
       title: "Node.js Basics",
-      order: 10,
+      order: 8,
       color: "#68a063",
       lessons: {
         create: lessons.map((lesson) => ({

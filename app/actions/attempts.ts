@@ -20,11 +20,15 @@ export async function saveAttempt(data: SaveAttemptInput) {
     data: { user },
   } = await supabase.auth.getUser()
 
+  if (!user) {
+    throw new Error('Unauthorized')
+  }
+
   return prisma.attempt.create({
     data: {
       exerciseId: data.exerciseId,
       lessonId: data.lessonId,
-      userId: user?.id ?? null,
+      userId: user.id,
       code: data.code,
       passed: data.passed,
       aiScore: 0,
@@ -109,6 +113,10 @@ export async function evaluateAndSaveAttempt(
     data: { user },
   } = await supabase.auth.getUser()
 
+  if (!user) {
+    throw new Error('Unauthorized')
+  }
+
   const exerciseRecord = await prisma.exercise.findUnique({
     where: { id: params.exerciseId },
     select: { lessonId: true },
@@ -133,7 +141,7 @@ export async function evaluateAndSaveAttempt(
     data: {
       exerciseId: params.exerciseId,
       lessonId: exerciseRecord.lessonId,
-      userId: user?.id ?? null,
+      userId: user.id,
       code: params.code,
       passed: evaluation.passed,
       aiScore: evaluation.score,
@@ -141,7 +149,7 @@ export async function evaluateAndSaveAttempt(
     },
   })
 
-  if (evaluation.passed && user?.id) {
+  if (evaluation.passed) {
     await triggerFirstLessonCompletionReviewCard(user.id, params.exerciseId)
   }
 

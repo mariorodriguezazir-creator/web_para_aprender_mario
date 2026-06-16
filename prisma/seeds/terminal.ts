@@ -367,7 +367,7 @@ export async function seedTerminal(): Promise<void> {
     data: {
       slug: "terminal-basics",
       title: "Terminal",
-      order: 4,
+      order: 3,
       color: "#2d2d2d",
       lessons: {
         create: lessons.map((lesson) => ({

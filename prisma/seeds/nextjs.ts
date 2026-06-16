@@ -95,14 +95,7 @@ export { Page }`,
         title: "Crea tu primera página Next.js",
         description:
           "Escribí una página Page desde cero que explique en pantalla qué es Next.js y para qué sirve el App Router.",
-        starterCode: `export default function Page() {
-  return (
-    <main>
-      <h1>Next.js Fundamentals</h1>
-      <p>Estoy aprendiendo App Router y rendering moderno.</p>
-    </main>
-  )
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Crea un componente Page con export default",
@@ -182,11 +175,7 @@ export { Page }`,
         title: "Diseña rutas desde cero",
         description:
           "Escribí la estructura de carpetas mínima para tener /dashboard y /dashboard/settings dentro de app/.",
-        starterCode: `app/
-  dashboard/
-    page.tsx
-    settings/
-      page.tsx`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Define correctamente la carpeta dashboard y su page.tsx",
@@ -281,19 +270,7 @@ export default function Page() {
         title: "Construye una lista en servidor",
         description:
           "Implementá un Server Component async que obtenga usuarios y renderice una lista sin usar hooks del cliente.",
-        starterCode: `export default async function UsersPage() {
-  const users = await fetch('https://jsonplaceholder.typicode.com/users').then((res) =>
-    res.json()
-  )
-
-  return (
-    <ul>
-      {users.map((user: { id: number; name: string }) => (
-        <li key={user.id}>{user.name}</li>
-      ))}
-    </ul>
-  )
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Declara un componente async ejecutado en servidor",
@@ -386,20 +363,7 @@ export default function SearchBox() {
         title: "Crea una búsqueda interactiva",
         description:
           "Implementá un Client Component desde cero con un input controlado que muestre el texto escrito por el usuario.",
-        starterCode: `"use client"
-
-import { useState } from 'react'
-
-export default function SearchPreview() {
-  const [query, setQuery] = useState('')
-
-  return (
-    <section>
-      <input value={query} onChange={(event) => setQuery(event.target.value)} />
-      <p>Buscando: {query}</p>
-    </section>
-  )
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Incluye la directiva use client en la primera línea",
@@ -489,14 +453,7 @@ export default function SearchPreview() {
         title: "Diseña una estructura con template",
         description:
           "Escribí un ejemplo mínimo de template o layout que envuelva children y separe encabezado del contenido principal.",
-        starterCode: `export default function MarketingTemplate({ children }: { children: React.ReactNode }) {
-  return (
-    <div>
-      <header>Landing</header>
-      <main>{children}</main>
-    </div>
-  )
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Crea un componente contenedor válido para App Router",
@@ -579,15 +536,7 @@ export default function Error({ reset }: { reset: () =&gt; void }) {
         title: "Crea loading y error UI desde cero",
         description:
           "Implementá ejemplos mínimos de Loading y Error para un segmento que informe carga y permita reintentar ante un fallo.",
-        starterCode: `"use client"
-
-export function ErrorState({ reset }: { reset: () => void }) {
-  return <button onClick={reset}>Reintentar carga</button>
-}
-
-export function LoadingState() {
-  return <p>Cargando contenido...</p>
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Representa claramente un estado de carga y uno de error",
@@ -682,19 +631,7 @@ export default function Page() {
         title: "Implementa data fetching desde cero",
         description:
           "Escribí un Server Component que obtenga artículos y muestre sus títulos usando fetch y await en el cuerpo del componente.",
-        starterCode: `export default async function ArticlesPage() {
-  const articles = await fetch('https://jsonplaceholder.typicode.com/posts').then((res) =>
-    res.json()
-  )
-
-  return (
-    <ul>
-      {articles.slice(0, 5).map((article: { id: number; title: string }) => (
-        <li key={article.id}>{article.title}</li>
-      ))}
-    </ul>
-  )
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Declara un componente async para resolver datos en servidor",
@@ -794,24 +731,7 @@ export default function Page() {
         title: "Crea una mutación con Server Action",
         description:
           "Implementá una Server Action que reciba un formulario de contacto y registre nombre y mensaje desde un form del App Router.",
-        starterCode: `async function submitContact(formData: FormData) {
-  'use server'
-
-  const name = formData.get('name')
-  const message = formData.get('message')
-
-  console.log({ name, message })
-}
-
-export default function ContactPage() {
-  return (
-    <form action={submitContact}>
-      <input name="name" />
-      <textarea name="message" />
-      <button type="submit">Enviar</button>
-    </form>
-  )
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Define una Server Action con use server",
@@ -893,16 +813,7 @@ export const metadata: Metadata = {
         title: "Escribe metadata desde cero",
         description:
           "Implementá una exportación metadata con title, description y openGraph para una landing sobre aprendizaje de Next.js.",
-        starterCode: `import type { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'Aprendé Next.js',
-  description: 'Curso introductorio sobre App Router, SEO y rendering híbrido',
-  openGraph: {
-    title: 'Aprendé Next.js',
-    description: 'Curso introductorio sobre App Router, SEO y rendering híbrido',
-  },
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Define metadata con title y description válidos",
@@ -990,18 +901,7 @@ export default function Cover() {
         title: "Crea una galería optimizada desde cero",
         description:
           "Implementá un componente con next/image que muestre una imagen de curso con alt descriptivo y dimensiones explícitas.",
-        starterCode: `import Image from 'next/image'
-
-export default function CourseImage() {
-  return (
-    <Image
-      src="/nextjs-course.png"
-      alt="Vista previa del curso de Next.js"
-      width={800}
-      height={450}
-    />
-  )
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa el componente Image de Next.js",
@@ -1089,17 +989,7 @@ export async function POST(request: Request) {
         title: "Crea endpoints desde cero",
         description:
           "Implementá un route.ts con un GET que devuelva cursos y un POST que reciba un nuevo curso desde la request.",
-        starterCode: `import { NextResponse } from 'next/server'
-
-export async function GET() {
-  return NextResponse.json([{ id: 1, name: 'Next.js Fundamentals' }])
-}
-
-export async function POST(request: Request) {
-  const course = await request.json()
-
-  return NextResponse.json({ created: course }, { status: 201 })
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Define al menos un handler GET y un handler POST válidos",
@@ -1180,14 +1070,7 @@ export default function ConfigPanel() {
         title: "Prepara una app para producción",
         description:
           "Implementá un ejemplo simple de página preparada para Vercel que use una variable pública y muestre un mensaje de entorno listo para deploy.",
-        starterCode: `export default function DeploymentPage() {
-  return (
-    <main>
-      <h1>{process.env.NEXT_PUBLIC_APP_NAME}</h1>
-      <p>Aplicación lista para desplegar en Vercel con configuración separada por ambiente.</p>
-    </main>
-  )
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa una variable de entorno pública válida para el cliente",
@@ -1209,7 +1092,7 @@ export async function seedNextjs(): Promise<void> {
     data: {
       slug: "nextjs-fundamentals",
       title: "Next.js Fundamentals",
-      order: 9,
+      order: 12,
       color: "#000000",
       lessons: {
         create: lessons.map((lesson) => ({

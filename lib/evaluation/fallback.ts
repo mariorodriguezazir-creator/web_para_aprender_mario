@@ -48,7 +48,7 @@ function toStringArray(value: unknown): string[] {
   return value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
 }
 
-function normalizeRubric(rubric: any): RubricShape {
+function normalizeRubric(rubric: unknown): RubricShape {
   if (typeof rubric === 'string') {
     try {
       return normalizeRubric(JSON.parse(rubric) as unknown)
@@ -79,36 +79,56 @@ function normalizeRubric(rubric: any): RubricShape {
 }
 
 function matchesCheck(lowerCode: string, check: string): boolean {
+  const negationKeywords = ['no', 'elimina', 'evita', 'sin', 'remove', 'avoid', 'without', 'reemplaza', 'replace']
+  const negationRegex = new RegExp(`\\b(${negationKeywords.join('|')})\\b`, 'i')
+  const isNegated = negationRegex.test(check)
+
   const tags = [...new Set(Array.from(check.matchAll(TAG_PATTERN), (match) => match[0].toLowerCase()))]
-
-  if (tags.length > 0) {
-    return tags.every((tag) => lowerCode.includes(`<${tag}`))
-  }
-
   const quotedTokens = Array.from(check.matchAll(/"([^"]+)"|'([^']+)'/g), (match) =>
     (match[1] ?? match[2] ?? '').toLowerCase().trim()
   ).filter(Boolean)
 
-  if (quotedTokens.length > 0) {
-    return quotedTokens.every((token) => lowerCode.includes(token))
-  }
-
-  const keywords = check
-    .toLowerCase()
-    .replace(/[^a-z0-9áéíóúñ\s]/gi, ' ')
-    .split(/\s+/)
-    .filter((token) => token.length >= 4 && !STOPWORDS.has(token))
-
-  if (keywords.length === 0) {
+  if (tags.length === 0 && quotedTokens.length === 0) {
     return true
   }
 
-  const matchedKeywords = keywords.filter((keyword) => lowerCode.includes(keyword))
+  if (quotedTokens.length > 0) {
+    if (isNegated) {
+      if (quotedTokens.length === 1) {
+        return !lowerCode.includes(quotedTokens[0])
+      } else {
+        const isReplacement = /\b(reemplaza|replace)\b/i.test(check)
+        if (isReplacement) {
+          return !lowerCode.includes(quotedTokens[0]) && quotedTokens.slice(1).every((token) => lowerCode.includes(token))
+        } else {
+          return quotedTokens.every((token) => !lowerCode.includes(token))
+        }
+      }
+    } else {
+      return quotedTokens.every((token) => lowerCode.includes(token))
+    }
+  }
 
-  return matchedKeywords.length >= Math.max(1, Math.ceil(keywords.length / 2))
+  if (tags.length > 0) {
+    if (isNegated) {
+      if (tags.length === 1) {
+        return !lowerCode.includes(`<${tags[0]}`)
+      } else {
+        const isReplacement = /\b(reemplaza|replace)\b/i.test(check)
+        if (isReplacement) {
+          return !lowerCode.includes(`<${tags[0]}`)
+        }
+        return true
+      }
+    } else {
+      return tags.every((tag) => lowerCode.includes(`<${tag}`))
+    }
+  }
+
+  return true
 }
 
-export function fallbackEvaluate(code: string, rubric: any): EvaluationResponse {
+export function fallbackEvaluate(code: string, rubric: unknown): EvaluationResponse {
   const normalizedRubric = normalizeRubric(rubric)
   const lowerCode = code.toLowerCase()
   const { checks, hints } = normalizedRubric

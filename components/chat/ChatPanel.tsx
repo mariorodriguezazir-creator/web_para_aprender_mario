@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Bot, X, SendHorizontal, AlertCircle } from 'lucide-react'
 
 import type { ChatContextType, ChatMessage as ChatMessageType } from '@/lib/types/chat'
 
@@ -91,18 +92,16 @@ export default function ChatPanel({
       id="chat-panel"
       role="dialog"
       aria-label="Asistente de programación Devly"
-      className="fixed bottom-24 right-3 left-3 z-50 flex h-[min(600px,calc(100dvh-7rem))] flex-col rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl sm:left-auto sm:right-6 sm:w-96"
+      className="fixed bottom-24 right-3 left-3 z-50 flex h-[min(600px,calc(100dvh-7rem))] flex-col rounded-2xl border border-slate-800 bg-slate-950/90 backdrop-blur-lg shadow-2xl sm:left-auto sm:right-6 sm:w-96 overflow-hidden animate-in slide-in-from-bottom-4 duration-300"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-slate-700 p-4">
+      <div className="flex items-center justify-between gap-3 border-b border-slate-850 bg-slate-950/45 p-4">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span aria-hidden="true" className="text-lg">
-              🤖
-            </span>
-            <span className="font-semibold text-cyan-300">Devly</span>
+            <Bot className="h-5 w-5 text-cyan-400 shrink-0" />
+            <span className="font-bold tracking-tight text-slate-100">Devly</span>
           </div>
 
-          <span className="mt-2 inline-flex max-w-full truncate rounded-full bg-slate-800 px-2 py-1 text-xs text-slate-400">
+          <span className="mt-2 inline-flex max-w-full truncate rounded-full bg-slate-900/60 border border-slate-800 px-2.5 py-0.5 text-xs text-slate-400">
             {getContextLabel(context)}
           </span>
         </div>
@@ -110,17 +109,18 @@ export default function ChatPanel({
         <button
           type="button"
           onClick={onClose}
-          className="text-slate-400 transition-colors hover:text-slate-200"
+          className="rounded-md p-1.5 text-slate-550 transition-all hover:bg-slate-900 hover:text-slate-200 border border-transparent hover:border-slate-800"
           aria-label="Cerrar chat"
         >
-          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <X className="h-4 w-4" />
         </button>
       </div>
 
       {messagesRemaining <= 10 && !rateLimitReached ? (
-        <div className="px-4 pt-3 text-center text-xs text-amber-400">Te quedan {messagesRemaining} mensajes</div>
+        <div className="mx-4 mt-3 flex items-center justify-center gap-1.5 rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-1.5 text-xs text-amber-400">
+          <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+          <span>Te quedan {messagesRemaining} mensajes esta hora</span>
+        </div>
       ) : null}
 
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -136,8 +136,10 @@ export default function ChatPanel({
 
         {showTypingIndicator ? (
           <div className="flex justify-start">
-            <div className="rounded-2xl rounded-bl-sm bg-slate-700 px-4 py-2 text-slate-100 animate-pulse">
-              ...
+            <div className="rounded-2xl rounded-tl-none border border-slate-800 bg-slate-900/90 px-4 py-2.5 text-slate-400 flex items-center gap-1 shadow-md shadow-slate-950/10">
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400" style={{ animationDelay: '0ms' }} />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400" style={{ animationDelay: '150ms' }} />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400" style={{ animationDelay: '300ms' }} />
             </div>
           </div>
         ) : null}
@@ -145,10 +147,11 @@ export default function ChatPanel({
         <div ref={bottomRef} />
       </div>
 
-      <div className="border-t border-slate-700 p-4">
+      <div className="border-t border-slate-850 p-4 bg-slate-950/20">
         {rateLimitReached ? (
-          <div className="p-4 text-center text-sm text-red-400">
-            Alcanzaste el límite de mensajes por hora. Probá de nuevo más tarde.
+          <div className="p-3 mb-3 text-center text-xs border border-red-500/25 bg-red-500/5 text-red-400 rounded-lg flex items-center gap-2 justify-center">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>Límite de mensajes alcanzado. Probá más tarde.</span>
           </div>
         ) : null}
 
@@ -167,19 +170,19 @@ export default function ChatPanel({
             maxLength={1000}
             disabled={isLoading || rateLimitReached}
             placeholder={rateLimitReached ? 'Límite alcanzado por ahora.' : 'Escribí tu mensaje...'}
-            className="w-full resize-none rounded-lg bg-slate-800 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-1 focus:ring-cyan-500 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full resize-none rounded-lg bg-slate-900/60 border border-slate-800 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500/80 focus:ring-1 focus:ring-cyan-500/30 disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-300"
           />
 
-          <div className="text-right text-xs text-slate-500">{message.length}/1000</div>
-
-          <div className="flex justify-end">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-medium text-slate-550">{message.length}/1000</span>
             <button
               type="button"
               onClick={handleSend}
               disabled={isSendDisabled}
-              className="rounded-lg bg-cyan-600 px-3 py-2 text-sm text-white transition-colors hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-600 to-cyan-500 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-cyan-950/15 transition-all hover:from-cyan-500 hover:to-cyan-400 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-none disabled:bg-slate-850"
             >
-              Enviar
+              <SendHorizontal className="h-3.5 w-3.5" />
+              <span>Enviar</span>
             </button>
           </div>
         </div>

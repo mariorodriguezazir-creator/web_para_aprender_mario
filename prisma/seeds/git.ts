@@ -451,7 +451,7 @@ export async function seedGit(): Promise<void> {
     data: {
       slug: "git-basics",
       title: "Git",
-      order: 5,
+      order: 4,
       color: "#f05032",
       lessons: {
         create: lessons.map((lesson) => ({

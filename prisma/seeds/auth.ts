@@ -814,7 +814,7 @@ export async function seedAuth(): Promise<void> {
     data: {
       slug: "auth-basics",
       title: "Auth",
-      order: 12,
+      order: 10,
       color: "#e8473f",
       lessons: {
         create: lessons.map((lesson) => ({

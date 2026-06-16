@@ -176,16 +176,16 @@ const lessons: LessonSeed[] = [
         order: 1,
         title: "Completa el estilo",
         description:
-          "Definí los colores principales de la interfaz usando variables CSS y completá los valores faltantes para fondo y texto.",
+          "Establecé el color de fondo y de texto del body usando un valor hexadecimal y un formato rgb o hsl directamente.",
         starterCode:
-          ":root {\n  --color-primario: ______;\n  --color-superficie: ______;\n  --color-texto: ______;\n}\n\nbody {\n  background: var(--color-superficie);\n  color: var(--color-texto);\n}",
+          "body {\n  /* Aplicá un color de fondo gris claro usando hexadecimal */\n  background-color: ______;\n\n  /* Aplicá un color de texto oscuro usando rgb o hsl */\n  color: ______;\n}",
         evaluationRubric: rubric(
           [
-            "Todas las variables tienen colores válidos",
-            "Las variables se usan correctamente",
+            "Usa un color de fondo hexadecimal válido",
+            "Usa un color de texto rgb o hsl válido",
             "Hay buen contraste entre fondo y texto",
           ],
-          ["Podés usar hex, rgb o hsl", "Revisá la legibilidad"]
+          ["El color hexadecimal empieza con #", "rgb usa tres números separados por comas"]
         ),
       },
       {
@@ -193,16 +193,16 @@ const lessons: LessonSeed[] = [
         order: 2,
         title: "Corrige el CSS",
         description:
-          "El código mezcla formatos inválidos, repite colores y usa mal la transparencia. Corregilo para dejar una paleta consistente.",
+          "Corregí los errores de sintaxis en los colores para que el navegador los interprete correctamente (sin usar variables).",
         starterCode:
-          ":root { --brand: 22ff00; }\nbutton { background: #2563eb; color: white; }\n.card { background: rgb(255,255,255,0.8); }",
+          "button {\n  /* Error: falta el '#' en el hexadecimal */\n  background-color: 2563eb;\n  color: white;\n}\n\n.card {\n  /* Error: rgb no acepta opacidad directa como cuarto parámetro, debés usar rgba */\n  background-color: rgb(255, 255, 255, 0.8);\n}",
         evaluationRubric: rubric(
           [
-            "Usa formatos de color válidos",
-            "Centraliza colores repetidos",
-            "Corrige la sintaxis inválida de rgb con alpha",
+            "Corrige el color hexadecimal del botón",
+            "Usa rgba para el color de fondo con transparencia",
+            "La sintaxis de color general es válida",
           ],
-          ["Hex necesita #", "Para alpha usá rgba() o hsla()"]
+          ["Agregá el símbolo # al hexadecimal", "Cambiá rgb a rgba para usar el canal alfa"]
         ),
       },
       {
@@ -210,15 +210,15 @@ const lessons: LessonSeed[] = [
         order: 3,
         title: "Diseña desde cero",
         description:
-          "Creá una paleta con variables CSS y aplicala a un header, una tarjeta y un botón, incluyendo fondo principal, color de acento y color de texto.",
+          "Estilá un header, una tarjeta y un botón aplicando colores directamente (hex, rgb, rgba y hsl) para lograr una paleta coherente y accesible sin variables CSS.",
         starterCode: "",
         evaluationRubric: rubric(
           [
-            "Define al menos cuatro variables de color",
-            "Aplica variables de forma consistente",
-            "Mantiene contraste legible",
+            "Aplica fondo oscuro usando hex o rgb",
+            "Aplica color de acento usando rgba o hsl con opacidad",
+            "Mantiene texto legible en los elementos estilizados",
           ],
-          ["Usá :root como fuente única", "Evitá hardcodear colores repetidos"]
+          ["Usá hex para el fondo principal", "Usá hsla o rgba para botones con opacidad o acento sin usar variables"]
         ),
       },
     ],
@@ -283,9 +283,51 @@ const lessons: LessonSeed[] = [
     ],
   },
   {
+    slug: "posicionamiento-avanzado",
+    title: "Posicionamiento avanzado",
+    order: 4,
+    theory:
+      "<h2>Ubicar elementos con precisión sin romper el layout</h2><p>La propiedad <code>position</code> cambia cómo un elemento se ubica dentro del documento. <code>relative</code> lo mantiene en el flujo pero habilita offsets. <code>absolute</code> lo saca del flujo y lo posiciona respecto de su ancestro posicionado más cercano. <code>fixed</code> lo fija al viewport. <code>sticky</code> combina comportamiento normal con fijación al hacer scroll, pero solo funciona si definís un offset como <code>top</code>.</p><p>También aparece <code>z-index</code>, que controla apilamiento. Y muchas veces para centrar con posición absoluta se usa <code>top: 50%</code>, <code>left: 50%</code> y <code>transform: translate(-50%, -50%)</code>.</p><pre><code>.modal {\n  position: fixed;\n  inset: 0;\n}\n\n.child {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n}</code></pre><p>Posicionar bien no es mover cosas hasta que se vean lindas. Es entender referencia, flujo y contexto.</p>",
+    exercises: [
+      {
+        type: "COMPLETE_PARTIAL",
+        order: 1,
+        title: "Completa el estilo",
+        description: "Completá los valores de translate para centrar un elemento absolutamente.",
+        starterCode: ".child { position: absolute; top: 50%; left: 50%; transform: translate(___, ___); }",
+        evaluationRubric: rubric(
+          ["Completa con -50%, -50%", "La técnica final centra el elemento correctamente"],
+          ["Hay que compensar ambos ejes", "Pensá en la mitad del propio tamaño"]
+        ),
+      },
+      {
+        type: "DEBUG_CODE",
+        order: 2,
+        title: "Corrige el CSS",
+        description: "El sticky no funcionará porque falta el offset vertical. Corregilo.",
+        starterCode: ".nav { position: sticky; }",
+        evaluationRubric: rubric(
+          ["Agrega top con un valor válido", "El elemento sticky queda correctamente configurado"],
+          ["Sticky necesita top, bottom, left o right", "top: 0 suele ser el caso más común"]
+        ),
+      },
+      {
+        type: "BUILD_FROM_SCRATCH",
+        order: 3,
+        title: "Diseña desde cero",
+        description: "Escribí CSS para un overlay modal que cubra todo el viewport.",
+        starterCode: "",
+        evaluationRubric: rubric(
+          ["Usa position fixed o equivalente", "Cubre todo el viewport", "Define una capa visual de overlay"],
+          ["Podés usar inset: 0", "Sumá un fondo semitransparente"]
+        ),
+      },
+    ],
+  },
+  {
     slug: "flexbox",
     title: "Flexbox: Diseño Flexible",
-    order: 4,
+    order: 5,
     theory:
       "<h2>La herramienta ideal para alinear y distribuir elementos en un eje</h2><p>Flexbox resuelve un problema clásico: acomodar elementos en una sola dimensión de forma flexible, ya sea en fila o en columna. Antes había que hacer malabares con floats o hacks raros; hoy con <code>display: flex</code> definís un contenedor flexible y sus hijos pasan a comportarse como items. Acá hay dos roles: <strong>container</strong> y <strong>items</strong>. El contenedor controla el flujo general con propiedades como <code>flex-direction</code>, <code>justify-content</code>, <code>align-items</code>, <code>flex-wrap</code> y <code>gap</code>. Los items pueden ajustar su crecimiento con <code>flex-grow</code>, su encogimiento con <code>flex-shrink</code>, su tamaño base con <code>flex-basis</code>, su alineación individual con <code>align-self</code> y hasta su orden visual con <code>order</code>.</p><p><code>justify-content</code> trabaja sobre el eje principal; <code>align-items</code> sobre el eje cruzado. Esa diferencia es CLAVE. Si el contenedor está en fila, el eje principal es horizontal; si está en columna, pasa a ser vertical. Flexbox es perfecto para barras de navegación, grupos de botones, tarjetas alineadas y centrado perfecto.</p><pre><code>.nav {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}\n\n.hero {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 60vh;\n}\n\n.card {\n  flex: 1 1 220px;\n}</code></pre><p>Flexbox no es solamente para centrar cosas. Es un sistema completo para distribuir y alinear elementos con criterio.</p>",
     exercises: [
@@ -344,7 +386,7 @@ const lessons: LessonSeed[] = [
   {
     slug: "grid",
     title: "CSS Grid: Diseño en Cuadrícula",
-    order: 5,
+    order: 6,
     theory:
       "<h2>La herramienta correcta cuando necesitás controlar filas y columnas al mismo tiempo</h2><p>CSS Grid resuelve layouts bidimensionales. A diferencia de Flexbox, que organiza elementos en un eje principal, Grid piensa en filas y columnas simultáneamente. Por eso es ideal para dashboards, galerías, layouts de página completa y composiciones donde la relación entre columnas y filas importa. El contenedor define la cuadrícula con <code>display: grid</code>, <code>grid-template-columns</code>, <code>grid-template-rows</code>, <code>gap</code> y, en layouts más expresivos, <code>grid-template-areas</code>. Los items después pueden posicionarse con <code>grid-column</code>, <code>grid-row</code> o <code>grid-area</code>.</p><p>Hay herramientas muy potentes acá. La unidad <code>fr</code> reparte el espacio disponible en fracciones; <code>repeat()</code> evita repetir columnas manualmente; y <code>minmax()</code> permite definir un tamaño mínimo y uno máximo, espectacular para diseño responsivo. También podés nombrar áreas para que el layout sea más legible que una sopa de números.</p><pre><code>.layout {\n  display: grid;\n  grid-template-columns: 240px 1fr 280px;\n  grid-template-rows: auto 1fr auto;\n  grid-template-areas:\n    'header header header'\n    'sidebar main aside'\n    'footer footer footer';\n  gap: 1rem;\n}\n\n.galeria {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 16px;\n}</code></pre><p>Regla práctica: si pensás en una dimensión, Flexbox. Si pensás en una cuadrícula completa, Grid. No los enfrentes; usalos juntos con criterio.</p>",
     exercises: [
@@ -403,7 +445,7 @@ const lessons: LessonSeed[] = [
   {
     slug: "responsive",
     title: "Diseño Responsivo",
-    order: 6,
+    order: 7,
     theory:
       "<h2>Cómo hacer que una interfaz funcione de verdad en múltiples tamaños de pantalla</h2><p>Responsive design significa que una interfaz se adapta a diferentes dispositivos sin romperse ni obligar al usuario a hacer zoom. La estrategia más sólida hoy es <strong>mobile-first</strong>: empezás por la versión pequeña y luego mejorás progresivamente con <code>@media (min-width: ...)</code>. La alternativa desktop-first usa <code>max-width</code>, pero suele generar más sobrescrituras innecesarias. Los breakpoints no son números mágicos: son puntos donde el diseño necesita reorganizarse. Algunos valores comunes son 640px, 768px, 1024px y 1280px, pero siempre deberían responder al contenido, no solo al dispositivo.</p><p>También necesitás dominar unidades relativas. <code>%</code> depende del contenedor, <code>vw</code> y <code>vh</code> dependen del viewport, <code>em</code> depende del tamaño de fuente del contexto y <code>rem</code> del tamaño raíz del documento. En HTML, la etiqueta <code>&lt;meta name='viewport' content='width=device-width, initial-scale=1.0' /&gt;</code> es esencial para que el navegador móvil no renderice la página como si fuera una pantalla gigante comprimida. Y para imágenes, conviene usar <code>max-width: 100%</code> para que nunca desborden su contenedor.</p><pre><code>.cards {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 1rem;\n}\n\n@media (min-width: 768px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n\n@media (min-width: 1024px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}</code></pre><p>La idea es simple: no diseñes para desktop y después vemos. Diseñá para adaptabilidad desde el inicio.</p>",
     exercises: [
@@ -462,7 +504,7 @@ const lessons: LessonSeed[] = [
   {
     slug: "animations",
     title: "Transiciones y Animaciones",
-    order: 7,
+    order: 8,
     theory:
       "<h2>Cómo agregar movimiento útil sin arruinar la experiencia</h2><p>En CSS, las transiciones sirven para interpolar cambios entre un estado y otro, por ejemplo cuando un botón pasa de normal a hover. La propiedad <code>transition</code> suele combinar cuatro piezas: propiedad a animar, duración, curva de tiempo y delay. Algo como <code>transition: transform 180ms ease, background-color 180ms linear;</code> ya te da una microinteracción elegante. Si necesitás una curva personalizada, existe <code>cubic-bezier()</code>, que te deja controlar aceleración y desaceleración con precisión.</p><p>Cuando el movimiento no depende solo de un cambio de estado sino de una secuencia completa, entran las animaciones con <code>@keyframes</code>. Ahí definís fotogramas y los aplicás con propiedades como <code>animation-name</code>, <code>animation-duration</code>, <code>animation-iteration-count</code>, <code>animation-direction</code> y otras. También aparecen las transformaciones, que son ideales para rendimiento porque suelen evitar relayout: <code>translate()</code>, <code>rotate()</code>, <code>scale()</code> y <code>skew()</code>. Para hover, lo más sano suele ser animar <code>transform</code> u <code>opacity</code>.</p><pre><code>.button {\n  transition: transform 160ms ease, background-color 160ms ease;\n}\n\n.button:hover {\n  transform: translateY(-2px) scale(1.02);\n}\n\n@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.04); }\n  100% { transform: scale(1); }\n}</code></pre><p>Clave profesional: animá con intención, no por capricho. Y si podés, respetá <code>prefers-reduced-motion</code> para no castigar a usuarios sensibles al movimiento.</p>",
     exercises: [
@@ -521,9 +563,9 @@ const lessons: LessonSeed[] = [
   {
     slug: "tipografia-avanzada",
     title: "Tipografía avanzada",
-    order: 8,
+    order: 9,
     theory:
-      "<h2>Tipografía que se lee bien y escala mejor</h2><p>La tipografía en CSS va mucho más allá de elegir una fuente linda. Un buen stack de <code>font-family</code> define alternativas por si la primera no está disponible, por ejemplo <code>'Inter', system-ui, sans-serif</code>. Si traés tipografías externas desde Google Fonts, también importa <code>font-display: swap</code> para evitar texto invisible mientras carga.</p><p>Además tenés propiedades clave como <code>font-weight</code>, <code>line-height</code>, <code>letter-spacing</code> y <code>text-transform</code>. Una <code>line-height</code> demasiado baja hace que el texto se ahogue visualmente. Si no controlás espaciado y peso, el contenido puede verse amateur aunque el layout esté bien.</p><pre><code>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap');\n\nbody {\n  font-family: 'Inter', system-ui, sans-serif;\n  line-height: 1.6;\n}</code></pre><p>La tipografía es arquitectura visual. Si la tratás como detalle menor, la experiencia también se siente menor.</p>",
+      "<h2>Tipografía que se lee bien y escala mejor</h2><p>La tipografía en CSS va mucho más allá de elegir una fuente linda. Un buen stack de <code>font-family</code> define alternativas por si la primera no está disponible, por ejemplo <code>'Inter', system-ui, sans-serif</code>. Si traés tipografías externas desde Google Fonts, también importa <code>font-display: swap</code> para evitar texto invisible mientras carga.</p><p>Además tenés propiedades clave como <code>font-weight</code>, <code>line-height</code>, <code>letter-spacing</code> y <code>text-transform</code>. Una <code>line-height</code> demasiado baja hace que el texto se ahague visualmente. Si no controlás espaciado y peso, el contenido puede verse amateur aunque el layout esté bien.</p><pre><code>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap');\n\nbody {\n  font-family: 'Inter', system-ui, sans-serif;\n  line-height: 1.6;\n}</code></pre><p>La tipografía es arquitectura visual. Si la tratás como detalle menor, la experiencia también se siente menor.</p>",
     exercises: [
       {
         type: "COMPLETE_PARTIAL",
@@ -556,48 +598,6 @@ const lessons: LessonSeed[] = [
         evaluationRubric: rubric(
           ["Incluye @import de Google Fonts", "Aplica Inter al body", "Define un fallback razonable"],
           ["Podés sumar display=swap", "No dejes body sin fallback"]
-        ),
-      },
-    ],
-  },
-  {
-    slug: "posicionamiento-avanzado",
-    title: "Posicionamiento avanzado",
-    order: 9,
-    theory:
-      "<h2>Ubicar elementos con precisión sin romper el layout</h2><p>La propiedad <code>position</code> cambia cómo un elemento se ubica dentro del documento. <code>relative</code> lo mantiene en el flujo pero habilita offsets. <code>absolute</code> lo saca del flujo y lo posiciona respecto de su ancestro posicionado más cercano. <code>fixed</code> lo fija al viewport. <code>sticky</code> combina comportamiento normal con fijación al hacer scroll, pero solo funciona si definís un offset como <code>top</code>.</p><p>También aparece <code>z-index</code>, que controla apilamiento. Y muchas veces para centrar con posición absoluta se usa <code>top: 50%</code>, <code>left: 50%</code> y <code>transform: translate(-50%, -50%)</code>.</p><pre><code>.modal {\n  position: fixed;\n  inset: 0;\n}\n\n.child {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n}</code></pre><p>Posicionar bien no es mover cosas hasta que se vean lindas. Es entender referencia, flujo y contexto.</p>",
-    exercises: [
-      {
-        type: "COMPLETE_PARTIAL",
-        order: 1,
-        title: "Completa el estilo",
-        description: "Completá los valores de translate para centrar un elemento absolutamente.",
-        starterCode: ".child { position: absolute; top: 50%; left: 50%; transform: translate(___, ___); }",
-        evaluationRubric: rubric(
-          ["Completa con -50%, -50%", "La técnica final centra el elemento correctamente"],
-          ["Hay que compensar ambos ejes", "Pensá en la mitad del propio tamaño"]
-        ),
-      },
-      {
-        type: "DEBUG_CODE",
-        order: 2,
-        title: "Corrige el CSS",
-        description: "El sticky no funcionará porque falta el offset vertical. Corregilo.",
-        starterCode: ".nav { position: sticky; }",
-        evaluationRubric: rubric(
-          ["Agrega top con un valor válido", "El elemento sticky queda correctamente configurado"],
-          ["Sticky necesita top, bottom, left o right", "top: 0 suele ser el caso más común"]
-        ),
-      },
-      {
-        type: "BUILD_FROM_SCRATCH",
-        order: 3,
-        title: "Diseña desde cero",
-        description: "Escribí CSS para un overlay modal que cubra todo el viewport.",
-        starterCode: "",
-        evaluationRubric: rubric(
-          ["Usa position fixed o equivalente", "Cubre todo el viewport", "Define una capa visual de overlay"],
-          ["Podés usar inset: 0", "Sumá un fondo semitransparente"]
         ),
       },
     ],

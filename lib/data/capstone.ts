@@ -161,13 +161,13 @@ export async function hasCompletedAllLessons(
   userId: string,
   options?: HasCompletedAllLessonsOptions
 ): Promise<boolean> {
-  const module = options?.module ?? (await getModuleBySlug(moduleSlug))
+  const moduleData = options?.module ?? (await getModuleBySlug(moduleSlug))
 
-  if (!module) {
+  if (!moduleData) {
     return false
   }
 
-  const progress = options?.progress ?? (await getProgress([module], userId))
+  const progress = options?.progress ?? (await getProgress([moduleData], userId))
   const moduleProgress = progress.modules[0]
 
   if (!moduleProgress) {

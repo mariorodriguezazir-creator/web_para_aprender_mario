@@ -36,7 +36,7 @@ function renderInlineCode(text: string, keyPrefix: string): ReactNode[] {
       return (
         <code
           key={`${keyPrefix}-code-${index}`}
-          className="bg-slate-800 rounded px-1 text-cyan-300 text-xs"
+          className="bg-slate-950/60 border border-slate-850 px-1.5 py-0.5 rounded text-cyan-400 font-mono text-[11px]"
         >
           {part}
         </code>
@@ -56,7 +56,7 @@ function renderContent(content: string): ReactNode[] {
         ? [
             <pre
               key={`block-${index}`}
-              className="bg-slate-800 rounded p-2 text-xs overflow-x-auto mt-1 text-cyan-300"
+              className="bg-slate-950 border border-slate-850 rounded-lg p-3 text-xs overflow-x-auto mt-2 text-cyan-300 font-mono shadow-inner"
             >
               <code>{code}</code>
             </pre>,
@@ -69,7 +69,7 @@ function renderContent(content: string): ReactNode[] {
     }
 
     return [
-      <p key={`paragraph-${index}`} className="whitespace-pre-wrap break-words">
+      <p key={`paragraph-${index}`} className="whitespace-pre-wrap break-words leading-relaxed text-slate-200">
         {renderInlineCode(part, `inline-${index}`)}
       </p>,
     ]
@@ -80,19 +80,19 @@ export default function ChatMessage({ message }: ChatMessageProps) {
   const isUserMessage = message.role === 'user'
 
   return (
-    <div className={`flex flex-col ${isUserMessage ? 'items-end' : 'items-start'}`}>
+    <div className={`flex flex-col ${isUserMessage ? 'items-end' : 'items-start'} space-y-1`}>
       <div
         className={[
-          'max-w-[85%] px-4 py-2 text-sm leading-6',
+          'max-w-[85%] px-4 py-2.5 text-sm leading-6 transition-all duration-300 hover:scale-[1.01]',
           isUserMessage
-            ? 'rounded-2xl rounded-br-sm bg-cyan-600 text-white'
-            : 'rounded-2xl rounded-bl-sm bg-slate-700 text-slate-100',
+            ? 'rounded-2xl rounded-tr-none bg-gradient-to-tr from-cyan-600 to-cyan-500 text-white border border-cyan-500/20 shadow-md shadow-slate-950/15'
+            : 'rounded-2xl rounded-tl-none bg-slate-900/90 text-slate-100 border border-slate-800 shadow-sm shadow-slate-950/10 backdrop-blur-sm',
         ].join(' ')}
       >
         <div className="space-y-2">{renderContent(message.content)}</div>
       </div>
 
-      <span className="mt-1 text-xs text-slate-500">{formatTimestamp(message.createdAt)}</span>
+      <span className="text-[10px] font-medium text-slate-550 px-1">{formatTimestamp(message.createdAt)}</span>
     </div>
   )
 }

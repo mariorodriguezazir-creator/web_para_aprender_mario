@@ -100,14 +100,7 @@ const lessons: LessonSeed[] = [
         title: "Escribe JSX desde cero",
         description:
           "Escribí un componente App que renderice un encabezado con tu nombre y un texto corto explicando qué estás estudiando.",
-        starterCode: `function App() {
-  return (
-    <main>
-      <h1>Mario</h1>
-      <p>Estoy estudiando React.</p>
-    </main>
-  );
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Crea un componente funcional válido",
@@ -194,13 +187,7 @@ function Profile(props: ProfileProps) {
         title: "Crea un componente desde cero",
         description:
           "Escribí un componente Badge que reciba una prop label y la muestre dentro de un span.",
-        starterCode: `type BadgeProps = {
-  label: string;
-};
-
-function Badge({ label }: BadgeProps) {
-  return <span>{label}</span>;
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Define un tipo de props con label: string",
@@ -222,6 +209,7 @@ function Badge({ label }: BadgeProps) {
     theory: `<h2>Cuando la UI necesita recordar algo</h2>
 <p>Hasta ahora los componentes que viste son estáticos: reciben datos y renderizan. Pero muchas interfaces necesitan recordar información que cambia con la interacción, como un contador, un input o un modal abierto. Para eso aparece <code>useState</code>. Este hook le da memoria al componente y además provee la función necesaria para actualizar ese estado sin manipular el DOM manualmente.</p>
 <p>La idea central es que el estado actual y la UI se mantienen sincronizados. Cuando llamás al setter, React vuelve a renderizar el componente con el nuevo valor. Ese ciclo de renderizar a partir del estado es FUNDAMENTAL. Si lo entendés, dejás de pensar en "cambiar la pantalla" y pasás a pensar en "cambiar los datos que describen la pantalla".</p>
+<p>Un error muy común al empezar es ejecutar la función inmediatamente en el evento, por ejemplo escribiendo <code>onClick={setCount(count + 1)}</code>. Esto hace que la función se ejecute durante el renderizado, provocando un bucle infinito de actualizaciones. En su lugar, debemos pasar una referencia de función, como <code>onClick={() =&gt; setCount(count + 1)}</code>, para que React la invoque únicamente cuando el usuario haga clic.</p>
 <pre><code>import { useState } from 'react';
 
 function Counter() {
@@ -291,17 +279,7 @@ function Counter() {
         title: "Construye un toggle con estado",
         description:
           "Escribí un componente que mantenga un booleano con useState y alterne entre 'Abierto' y 'Cerrado' al hacer click.",
-        starterCode: `import { useState } from 'react';
-
-function TogglePanel() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <button onClick={() => setIsOpen(!isOpen)}>
-      {isOpen ? 'Abierto' : 'Cerrado'}
-    </button>
-  );
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa useState con un booleano",
@@ -402,17 +380,7 @@ function ResizeLogger() {
         title: "Crea un efecto desde cero",
         description:
           "Implementá un componente que use useEffect para sincronizar document.title con el nombre escrito por el usuario.",
-        starterCode: `import { useEffect, useState } from 'react';
-
-function TitlePreview() {
-  const [name, setName] = useState('Mario');
-
-  useEffect(() => {
-    document.title = 'Hola ' + name;
-  }, [name]);
-
-  return <input value={name} onChange={(event) => setName(event.target.value)} />;
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa useState para capturar el valor del input",
@@ -522,20 +490,7 @@ function UserList() {
         title: "Renderiza una lista desde cero",
         description:
           "Escribí un componente que recorra un array de tareas y renderice un ul con li y keys válidas.",
-        starterCode: `const tasks = [
-  { id: 1, text: 'Estudiar JSX' },
-  { id: 2, text: 'Practicar hooks' },
-];
-
-function TaskList() {
-  return (
-    <ul>
-      {tasks.map((task) => (
-        <li key={task.id}>{task.text}</li>
-      ))}
-    </ul>
-  );
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa map para transformar el array en JSX",
@@ -622,19 +577,7 @@ function TaskList() {
         title: "Construye handlers desde cero",
         description:
           "Creá un componente con un botón y un input. El botón debe contar clicks y el input debe guardar texto en estado con onChange.",
-        starterCode: `import { useState } from 'react';
-
-function InteractionDemo() {
-  const [clicks, setClicks] = useState(0);
-  const [text, setText] = useState('');
-
-  return (
-    <section>
-      <button onClick={() => setClicks(clicks + 1)}>Clicks: {clicks}</button>
-      <input value={text} onChange={(event) => setText(event.target.value)} />
-    </section>
-  );
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa al menos dos eventos distintos de React",
@@ -733,25 +676,7 @@ function EmailField() {
         title: "Crea un formulario controlado",
         description:
           "Implementá un formulario con nombre y mensaje, ambos controlados por estado, y un submit que evite el comportamiento por defecto.",
-        starterCode: `import { useState } from 'react';
-
-function ContactForm() {
-  const [name, setName] = useState('');
-  const [message, setMessage] = useState('');
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    console.log(name, message);
-  }
-
-  return (
-    <form onSubmit={handleSubmit}>
-      <input value={name} onChange={(event) => setName(event.target.value)} />
-      <textarea value={message} onChange={(event) => setMessage(event.target.value)} />
-      <button type="submit">Enviar</button>
-    </form>
-  );
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa estado para controlar múltiples campos",
@@ -844,22 +769,7 @@ function LanguageLabel() {
         title: "Crea contexto desde cero",
         description:
           "Implementá un contexto de usuario con provider y un componente hijo que consuma el nombre usando useContext.",
-        starterCode: `import { createContext, useContext } from 'react';
-
-const UserContext = createContext('Invitado');
-
-function UserName() {
-  const userName = useContext(UserContext);
-  return <strong>{userName}</strong>;
-}
-
-function App() {
-  return (
-    <UserContext.Provider value="Mario">
-      <UserName />
-    </UserContext.Provider>
-  );
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Declara un contexto con createContext",
@@ -958,21 +868,7 @@ function useToggle(initialValue = false) {
         title: "Crea un custom hook desde cero",
         description:
           "Implementá un hook useCounter que exponga count, increment y reset para reutilizar lógica de contador.",
-        starterCode: `import { useState } from 'react';
-
-function useCounter(initialValue = 0) {
-  const [count, setCount] = useState(initialValue);
-
-  function increment() {
-    setCount((current) => current + 1);
-  }
-
-  function reset() {
-    setCount(initialValue);
-  }
-
-  return { count, increment, reset };
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa useState dentro de un custom hook",
@@ -1085,38 +981,7 @@ function Counter() {
         title: "Implementa un reducer desde cero",
         description:
           "Escribí un reducer para manejar un contador con acciones increment, decrement y reset, y conectalo con useReducer en un componente.",
-        starterCode: `import { useReducer } from 'react';
-
-type CounterAction =
-  | { type: 'increment' }
-  | { type: 'decrement' }
-  | { type: 'reset' };
-
-function reducer(state: number, action: CounterAction): number {
-  switch (action.type) {
-    case 'increment':
-      return state + 1;
-    case 'decrement':
-      return state - 1;
-    case 'reset':
-      return 0;
-    default:
-      return state;
-  }
-}
-
-function Counter() {
-  const [count, dispatch] = useReducer(reducer, 0);
-
-  return (
-    <section>
-      <p>{count}</p>
-      <button onClick={() => dispatch({ type: 'increment' })}>+</button>
-      <button onClick={() => dispatch({ type: 'decrement' })}>-</button>
-      <button onClick={() => dispatch({ type: 'reset' })}>Reset</button>
-    </section>
-  );
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Define acciones claras para cada transición",
@@ -1212,26 +1077,7 @@ function Counter() {
         title: "Optimiza un componente desde cero",
         description:
           "Implementá un botón hijo memorizado con React.memo y pasale un callback estable creado con useCallback desde el padre.",
-        starterCode: `import { memo, useCallback, useState } from 'react';
-
-const IncrementButton = memo(function IncrementButton({ onClick }: { onClick: () => void }) {
-  return <button onClick={onClick}>Incrementar</button>;
-});
-
-function CounterPage() {
-  const [count, setCount] = useState(0);
-
-  const handleIncrement = useCallback(() => {
-    setCount((current) => current + 1);
-  }, []);
-
-  return (
-    <section>
-      <p>{count}</p>
-      <IncrementButton onClick={handleIncrement} />
-    </section>
-  );
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa React.memo en un componente hijo",
@@ -1343,45 +1189,7 @@ function ProfilePage() {
         title: "Crea navegación desde cero",
         description:
           "Implementá un ejemplo con BrowserRouter, Links para navegar, una ruta dinámica con params y un botón que use useNavigate para volver al inicio.",
-        starterCode: `import {
-  BrowserRouter,
-  Link,
-  Route,
-  Routes,
-  useNavigate,
-  useParams,
-} from 'react-router-dom';
-
-function Home() {
-  return <h1>Inicio</h1>;
-}
-
-function Profile() {
-  const { id } = useParams();
-  const navigate = useNavigate();
-
-  return (
-    <section>
-      <h1>Perfil {id}</h1>
-      <button onClick={() => navigate('/')}>Volver</button>
-    </section>
-  );
-}
-
-function App() {
-  return (
-    <BrowserRouter>
-      <nav>
-        <Link to="/">Inicio</Link>
-        <Link to="/profile/42">Perfil 42</Link>
-      </nav>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/profile/:id" element={<Profile />} />
-      </Routes>
-    </BrowserRouter>
-  );
-}`,
+        starterCode: "",
         evaluationRubric: rubric(
           [
             "Usa BrowserRouter para envolver la aplicación",
@@ -1403,7 +1211,7 @@ export async function seedReact(): Promise<void> {
     data: {
       slug: "react-fundamentals",
       title: "React Fundamentals",
-      order: 8,
+      order: 11,
       color: "#61dafb",
       lessons: {
         create: lessons.map((lesson) => ({

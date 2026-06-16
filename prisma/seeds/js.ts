@@ -143,9 +143,93 @@ const lessons: LessonSeed[] = [
     ],
   },
   {
+    slug: "operadores-condicionales-avanzados",
+    title: "Operadores y condicionales avanzados",
+    order: 3,
+    theory:
+      "<h2>Cómo escribir lógica defensiva y más expresiva</h2><p>JavaScript moderno tiene operadores que simplifican muchísimo el manejo de condiciones y valores opcionales. El operador ternario permite elegir entre dos caminos de forma compacta. El optional chaining <code>?.</code> evita errores al acceder a propiedades anidadas cuando algo puede ser null o undefined. Y el nullish coalescing <code>??</code> devuelve un fallback solo cuando el valor es realmente nulo o indefinido.</p><p>También existen operadores de asignación lógica como <code>&amp;&amp;=</code>, <code>||=</code> y <code>??=</code>, además del clásico short-circuit evaluation. La diferencia entre <code>||</code> y <code>??</code> es FUNDAMENTAL.</p><pre><code>const name = user?.name ?? 'Anónimo';\nconst city = user?.address?.city ?? 'Unknown';\nconst label = isAdmin ? 'Admin' : 'Usuario';</code></pre><p>Estos operadores no son azúcar innecesaria. Son herramientas para escribir código más seguro y claro.</p>",
+    exercises: [
+      {
+        type: "COMPLETE_PARTIAL",
+        order: 1,
+        title: "Completa el código",
+        description: "Completá el operador para acceder de forma segura al nombre del usuario.",
+        starterCode: "const name = user___ user.name ?? 'Anónimo';",
+        evaluationRubric: rubric(
+          ["Completa con ?.", "La expresión final usa optional chaining"],
+          ["Sirve para acceder sin romper si user es null", "Son dos caracteres"]
+        ),
+      },
+      {
+        type: "DEBUG_CODE",
+        order: 2,
+        title: "Corrige los errores",
+        description: "Reescribí la condición usando nullish coalescing en lugar de un ternario manual.",
+        starterCode: "const result = value != null ? value : 'default';",
+        evaluationRubric: rubric(
+          ["Reemplaza el ternario por ??", "Mantiene el comportamiento para null y undefined"],
+          ["La idea es simplificar sin cambiar significado", "Probá con value ?? 'default'"]
+        ),
+      },
+      {
+        type: "BUILD_FROM_SCRATCH",
+        order: 3,
+        title: "Construye la función",
+        description: "Escribí una función que devuelva la ciudad de un usuario usando optional chaining y 'Unknown' como fallback con nullish coalescing.",
+        starterCode: "",
+        evaluationRubric: rubric(
+          ["Usa optional chaining para acceder a city", "Usa ?? con el valor 'Unknown'", "La función devuelve un string válido"],
+          ["Pensá en user?.address?.city", "El fallback debe cubrir null y undefined"]
+        ),
+      },
+    ],
+  },
+  {
+    slug: "bucles-iteracion",
+    title: "Bucles e iteración",
+    order: 4,
+    theory:
+      "<h2>Recorrer colecciones sin hacer lío</h2><p>JavaScript ofrece varias formas de iterar. Los bucles clásicos <code>for</code>, <code>while</code> y <code>do...while</code> sirven para control explícito. <code>for...of</code> recorre valores de iterables como arrays, mientras que <code>for...in</code> recorre claves, algo más apropiado para objetos. Confundirlos es un error súper común.</p><p>Después están los métodos como <code>forEach</code>, <code>map</code>, <code>filter</code> y <code>reduce</code>. Elegir bien cada herramienta hace que el código sea más expresivo y menos propenso a bugs.</p><pre><code>const doubled = numbers.map((n) =&gt; n * 2);\nfor (const item of ['a', 'b', 'c']) {\n  console.log(item);\n}\nconst total = [1, 2, 3].reduce((acc, n) =&gt; acc + n, 0);</code></pre><p>No se trata de usar lo más moderno porque sí. Se trata de usar la estructura correcta para la intención correcta.</p>",
+    exercises: [
+      {
+        type: "COMPLETE_PARTIAL",
+        order: 1,
+        title: "Completa el código",
+        description: "Completá el método de array para duplicar cada número.",
+        starterCode: "const doubled = numbers.___(n => n * 2);",
+        evaluationRubric: rubric(
+          ["Completa con map", "La expresión final transforma cada elemento"],
+          ["No querés filtrar ni acumular", "Pensá en devolver un nuevo array transformado"]
+        ),
+      },
+      {
+        type: "DEBUG_CODE",
+        order: 2,
+        title: "Corrige los errores",
+        description: "El bucle está usando la forma incorrecta para arrays. Reescribilo con for...of.",
+        starterCode: "for (let item in ['a','b','c']) { console.log(item); }",
+        evaluationRubric: rubric(
+          ["Reemplaza for...in por for...of", "El bucle resultante imprime valores y no índices"],
+          ["for...in en arrays recorre claves", "Vos querés los elementos reales"]
+        ),
+      },
+      {
+        type: "BUILD_FROM_SCRATCH",
+        order: 3,
+        title: "Construye la función",
+        description: "Escribí código usando reduce para sumar todos los números de un array.",
+        starterCode: "",
+        evaluationRubric: rubric(
+          ["Usa reduce", "Acumula correctamente todos los números", "Define un valor inicial apropiado"],
+          ["El acumulador puede arrancar en 0", "La callback debe sumar acc + n"]
+        ),
+      },
+    ],
+  },
+  {
     slug: "arrays",
     title: "Arrays y Métodos de Array",
-    order: 3,
+    order: 5,
     theory: `<h2>Cómo trabajar colecciones sin convertir tu código en un desastre mutable</h2><p>Los arrays son listas ordenadas de valores. Podés crearlos con corchetes, acceder a cada elemento por índice y consultar su tamaño con <code>length</code>. Hasta ahí, fácil. El verdadero salto viene cuando entendés la diferencia entre métodos mutadores y no mutadores. <code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code> y <code>splice</code> cambian el array original. En cambio, <code>slice</code>, <code>concat</code>, <code>indexOf</code> e <code>includes</code> te permiten consultar o derivar información sin tocar la colección base.</p><p>Después aparecen los métodos funcionales, y acá está la magia: <code>map</code> transforma cada elemento, <code>filter</code> conserva algunos, <code>reduce</code> acumula en un resultado, <code>find</code> devuelve el primer match, <code>forEach</code> recorre, <code>some</code> responde si al menos uno cumple y <code>every</code> si todos cumplen. Además, el spread operator <code>...</code> permite copiar o combinar arrays sin mutarlos.</p><pre><code>const cursos = ['HTML', 'CSS', 'JS'];
 const nuevosCursos = [...cursos, 'TypeScript'];
 const largos = cursos.map((curso) => curso.toUpperCase());
@@ -208,7 +292,7 @@ const existeCss = cursos.includes('CSS');</code></pre><p>Si usás arrays mutando
   {
     slug: "objects",
     title: "Objetos y Propiedades",
-    order: 4,
+    order: 6,
     theory: `<h2>Cómo modelar datos reales con pares clave-valor</h2><p>Los objetos en JavaScript son estructuras de clave y valor ideales para representar entidades del mundo real: usuarios, cursos, configuraciones, productos, lo que quieras. Podés crearlos con sintaxis literal y acceder a sus propiedades con punto cuando conocés la clave (<code>usuario.nombre</code>) o con corchetes cuando la clave es dinámica (<code>usuario[campo]</code>). También podés definir métodos dentro del objeto, o sea funciones asociadas a esa estructura.</p><p>Para inspeccionarlos existen utilidades muy útiles: <code>Object.keys()</code> devuelve las claves, <code>Object.values()</code> los valores y <code>Object.entries()</code> pares clave-valor. Después aparece destructuring, que te deja extraer propiedades en variables locales sin tanto ruido. El spread operator sirve para copiar y extender objetos, y <code>Object.assign()</code> hace algo similar. Cuando querés persistir o transmitir datos, <code>JSON.stringify()</code> convierte un objeto en texto y <code>JSON.parse()</code> hace el camino inverso.</p><pre><code>const usuario = {
   nombre: 'Mario',
   rol: 'student',
@@ -276,7 +360,7 @@ const restaurado = JSON.parse(serializado);</code></pre><p>Dominar objetos no es
   {
     slug: "dom-intro",
     title: "Introducción al DOM",
-    order: 5,
+    order: 7,
     theory: `<h2>Cómo pasar de lógica abstracta a manipular la página real</h2><p>El DOM, o Document Object Model, es la representación del HTML como un árbol de nodos que JavaScript puede leer y modificar. Cada etiqueta, texto y atributo forma parte de esa estructura. Para seleccionar elementos podés usar <code>document.getElementById()</code>, <code>querySelector()</code> o <code>querySelectorAll()</code>. La diferencia práctica es que <code>querySelector</code> acepta selectores CSS y devuelve el primer match, mientras que <code>querySelectorAll</code> devuelve una NodeList.</p><p>Después vienen las manipulaciones. <code>textContent</code> inserta texto de forma segura, mientras que <code>innerHTML</code> interpreta HTML; eso significa que con datos de usuario puede abrir la puerta a XSS si lo usás mal. Para crear nodos de forma segura conviene usar <code>createElement()</code>, luego <code>appendChild()</code> para agregarlos y <code>removeChild()</code> o <code>element.remove()</code> para quitarlos. También podés gestionar clases con <code>classList.add()</code>, <code>remove()</code>, <code>toggle()</code> y <code>contains()</code>, además de leer o escribir atributos con <code>getAttribute()</code> y <code>setAttribute()</code>.</p><pre><code>const lista = document.querySelector('#tareas');
 const item = document.createElement('li');
 item.textContent = 'Estudiar DOM';
@@ -342,7 +426,7 @@ tareas.forEach((nodo) => nodo.classList.toggle('activa'));</code></pre><p>Cuando
   {
     slug: "events",
     title: "Eventos del Navegador",
-    order: 6,
+    order: 8,
     theory: `<h2>Cómo escuchar lo que hace el usuario y responder sin ensuciar la interfaz</h2><p>Los eventos son el mecanismo que permite que una aplicación reaccione a acciones del usuario o del navegador. Se registran normalmente con <code>addEventListener()</code> y pueden representar clicks, submits, escritura, cambios, carga inicial y mucho más. Algunos eventos comunes son <code>click</code>, <code>submit</code>, <code>keydown</code>, <code>keyup</code>, <code>input</code>, <code>change</code>, <code>mouseover</code> y <code>DOMContentLoaded</code>. Cada callback recibe un objeto <code>event</code> con información útil como <code>event.target</code>, que señala el elemento real que disparó la interacción.</p><p>Dos métodos que aparecen todo el tiempo son <code>event.preventDefault()</code>, que evita el comportamiento por defecto del navegador —por ejemplo, enviar un formulario y recargar la página—, y <code>event.stopPropagation()</code>, que corta la burbuja del evento hacia elementos padres. También existe la delegación de eventos: en vez de registrar un listener en cada botón de una lista dinámica, registrás uno solo en el contenedor y decidís qué hacer mirando el <code>target</code>. Eso escala mucho mejor. Si más adelante querés limpiar listeners, existe <code>removeEventListener()</code>, siempre que conserves la referencia a la función.</p><pre><code>document.addEventListener('DOMContentLoaded', () => {
   const form = document.querySelector('#signup');
   form?.addEventListener('submit', (event) => {
@@ -413,7 +497,7 @@ tareas.forEach((nodo) => nodo.classList.toggle('activa'));</code></pre><p>Cuando
   {
     slug: "async-basics",
     title: "Asincronía y Promesas",
-    order: 7,
+    order: 9,
     theory: `<h2>Cómo esperar resultados sin bloquear la aplicación</h2><p>JavaScript corre sobre un solo hilo principal para la mayoría de la lógica de interfaz, pero puede coordinar tareas asíncronas gracias al event loop. Cuando hacés una petición de red, seteás un timer o esperás un resultado externo, el código no se “detiene” mágicamente: la tarea se agenda y el event loop decide cuándo volver a ejecutar tu callback o resolver tu Promise. Antes, esto se manejaba mucho con callbacks encadenados, lo que llevaba al famoso callback hell. Las Promises ordenaron bastante ese caos con tres estados: pendiente, resuelta o rechazada.</p><p>Una Promise se puede consumir con <code>then()</code>, <code>catch()</code> y <code>finally()</code>. Más adelante llegó <code>async/await</code>, que no reemplaza Promises sino que les da una sintaxis mucho más legible. Con funciones <code>async</code> podés usar <code>await</code> para pausar esa función hasta que una Promise termine, y envolver todo en <code>try/catch</code> para manejar errores. También existe <code>Promise.all()</code> cuando querés ejecutar varias tareas en paralelo y esperar a todas. Con <code>fetch</code>, además, conviene revisar <code>response.ok</code> antes de parsear JSON.</p><pre><code>async function cargarUsuarios() {
   try {
     const [usersRes, postsRes] = await Promise.all([
@@ -480,90 +564,6 @@ tareas.forEach((nodo) => nodo.classList.toggle('activa'));</code></pre><p>Cuando
             "Presenta un fallback ante errores",
           ],
           ["Validá input vacío", "Revisá response.ok antes de usar el JSON"]
-        ),
-      },
-    ],
-  },
-  {
-    slug: "operadores-condicionales-avanzados",
-    title: "Operadores y condicionales avanzados",
-    order: 8,
-    theory:
-      "<h2>Cómo escribir lógica defensiva y más expresiva</h2><p>JavaScript moderno tiene operadores que simplifican muchísimo el manejo de condiciones y valores opcionales. El operador ternario permite elegir entre dos caminos de forma compacta. El optional chaining <code>?.</code> evita errores al acceder a propiedades anidadas cuando algo puede ser null o undefined. Y el nullish coalescing <code>??</code> devuelve un fallback solo cuando el valor es realmente nulo o indefinido.</p><p>También existen operadores de asignación lógica como <code>&amp;&amp;=</code>, <code>||=</code> y <code>??=</code>, además del clásico short-circuit evaluation. La diferencia entre <code>||</code> y <code>??</code> es FUNDAMENTAL.</p><pre><code>const name = user?.name ?? 'Anónimo';\nconst city = user?.address?.city ?? 'Unknown';\nconst label = isAdmin ? 'Admin' : 'Usuario';</code></pre><p>Estos operadores no son azúcar innecesaria. Son herramientas para escribir código más seguro y claro.</p>",
-    exercises: [
-      {
-        type: "COMPLETE_PARTIAL",
-        order: 1,
-        title: "Completa el código",
-        description: "Completá el operador para acceder de forma segura al nombre del usuario.",
-        starterCode: "const name = user___ user.name ?? 'Anónimo';",
-        evaluationRubric: rubric(
-          ["Completa con ?.", "La expresión final usa optional chaining"],
-          ["Sirve para acceder sin romper si user es null", "Son dos caracteres"]
-        ),
-      },
-      {
-        type: "DEBUG_CODE",
-        order: 2,
-        title: "Corrige los errores",
-        description: "Reescribí la condición usando nullish coalescing en lugar de un ternario manual.",
-        starterCode: "const result = value != null ? value : 'default';",
-        evaluationRubric: rubric(
-          ["Reemplaza el ternario por ??", "Mantiene el comportamiento para null y undefined"],
-          ["La idea es simplificar sin cambiar significado", "Probá con value ?? 'default'"]
-        ),
-      },
-      {
-        type: "BUILD_FROM_SCRATCH",
-        order: 3,
-        title: "Construye la función",
-        description: "Escribí una función que devuelva la ciudad de un usuario usando optional chaining y 'Unknown' como fallback con nullish coalescing.",
-        starterCode: "",
-        evaluationRubric: rubric(
-          ["Usa optional chaining para acceder a city", "Usa ?? con el valor 'Unknown'", "La función devuelve un string válido"],
-          ["Pensá en user?.address?.city", "El fallback debe cubrir null y undefined"]
-        ),
-      },
-    ],
-  },
-  {
-    slug: "bucles-iteracion",
-    title: "Bucles e iteración",
-    order: 9,
-    theory:
-      "<h2>Recorrer colecciones sin hacer lío</h2><p>JavaScript ofrece varias formas de iterar. Los bucles clásicos <code>for</code>, <code>while</code> y <code>do...while</code> sirven para control explícito. <code>for...of</code> recorre valores de iterables como arrays, mientras que <code>for...in</code> recorre claves, algo más apropiado para objetos. Confundirlos es un error súper común.</p><p>Después están los métodos como <code>forEach</code>, <code>map</code>, <code>filter</code> y <code>reduce</code>. Elegir bien cada herramienta hace que el código sea más expresivo y menos propenso a bugs.</p><pre><code>const doubled = numbers.map((n) =&gt; n * 2);\nfor (const item of ['a', 'b', 'c']) {\n  console.log(item);\n}\nconst total = [1, 2, 3].reduce((acc, n) =&gt; acc + n, 0);</code></pre><p>No se trata de usar lo más moderno porque sí. Se trata de usar la estructura correcta para la intención correcta.</p>",
-    exercises: [
-      {
-        type: "COMPLETE_PARTIAL",
-        order: 1,
-        title: "Completa el código",
-        description: "Completá el método de array para duplicar cada número.",
-        starterCode: "const doubled = numbers.___(n => n * 2);",
-        evaluationRubric: rubric(
-          ["Completa con map", "La expresión final transforma cada elemento"],
-          ["No querés filtrar ni acumular", "Pensá en devolver un nuevo array transformado"]
-        ),
-      },
-      {
-        type: "DEBUG_CODE",
-        order: 2,
-        title: "Corrige los errores",
-        description: "El bucle está usando la forma incorrecta para arrays. Reescribilo con for...of.",
-        starterCode: "for (let item in ['a','b','c']) { console.log(item); }",
-        evaluationRubric: rubric(
-          ["Reemplaza for...in por for...of", "El bucle resultante imprime valores y no índices"],
-          ["for...in en arrays recorre claves", "Vos querés los elementos reales"]
-        ),
-      },
-      {
-        type: "BUILD_FROM_SCRATCH",
-        order: 3,
-        title: "Construye la función",
-        description: "Escribí código usando reduce para sumar todos los números de un array.",
-        starterCode: "",
-        evaluationRubric: rubric(
-          ["Usa reduce", "Acumula correctamente todos los números", "Define un valor inicial apropiado"],
-          ["El acumulador puede arrancar en 0", "La callback debe sumar acc + n"]
         ),
       },
     ],
@@ -785,7 +785,7 @@ export async function seedJs(): Promise<void> {
     data: {
       slug: "js-basics",
       title: "Fundamentos de JavaScript",
-      order: 3,
+      order: 5,
       color: "#F7DF1E",
       lessons: {
         create: lessons.map((lesson) => ({

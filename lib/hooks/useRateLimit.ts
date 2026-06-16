@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 import type { RateLimitState, RateLimitEntry } from '@/lib/types/chat'
 
-const RATE_LIMIT = 50
+const RATE_LIMIT = 20
 const RATE_LIMIT_WINDOW = 60 * 60 * 1000
 
 type UseRateLimitResult = {

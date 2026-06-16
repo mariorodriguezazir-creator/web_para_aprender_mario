@@ -98,7 +98,7 @@ export default async function ChallengeWorkspacePage({ params }: ChallengeWorksp
     notFound()
   }
 
-  const module = await prisma.module.findUnique({
+  const moduleData = await prisma.module.findUnique({
     where: { slug: moduleSlug },
     select: {
       title: true,
@@ -106,7 +106,7 @@ export default async function ChallengeWorkspacePage({ params }: ChallengeWorksp
     },
   })
 
-  if (!module) {
+  if (!moduleData) {
     notFound()
   }
 
@@ -153,11 +153,11 @@ export default async function ChallengeWorkspacePage({ params }: ChallengeWorksp
   const chatContext: ChatContextType = {
     type: 'challenge',
     challengeTitle: challenge.title,
-    moduleTitle: module.title,
-    moduleSlug: module.slug,
+    moduleTitle: moduleData.title,
+    moduleSlug: moduleData.slug,
     challengeDescription: challenge.description.slice(0, 2000),
     difficulty,
-    language: challenge.language || module.title.toLowerCase(),
+    language: challenge.language || moduleData.title.toLowerCase(),
     recentAttempts: recentFailedAttempts.map((attempt) => ({
       exerciseId: challenge.id,
       passed: false,
