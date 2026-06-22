@@ -105,9 +105,17 @@ async function triggerFirstLessonCompletionReviewCard(userId: string, exerciseId
   }
 }
 
+export interface EvaluateAndSaveAttemptResult {
+  passed: boolean
+  aiScore: number
+  aiFeedback: Prisma.InputJsonObject
+  attemptId: string
+  explanationRequested: false
+}
+
 export async function evaluateAndSaveAttempt(
   params: EvaluateAndSaveAttemptParams
-): Promise<{ passed: boolean; aiScore: number; aiFeedback: Prisma.InputJsonObject }> {
+): Promise<EvaluateAndSaveAttemptResult> {
   const supabase = await createSupabaseServerClient()
   const {
     data: { user },
@@ -137,7 +145,7 @@ export async function evaluateAndSaveAttempt(
     hint: evaluation.hint,
   })
 
-  await prisma.attempt.create({
+  const attempt = await prisma.attempt.create({
     data: {
       exerciseId: params.exerciseId,
       lessonId: exerciseRecord.lessonId,
@@ -157,5 +165,7 @@ export async function evaluateAndSaveAttempt(
     passed: evaluation.passed,
     aiScore: evaluation.score,
     aiFeedback,
+    attemptId: attempt.id,
+    explanationRequested: false,
   }
 }
