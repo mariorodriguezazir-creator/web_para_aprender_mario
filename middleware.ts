@@ -29,7 +29,7 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const protectedRoutes = ['/lessons', '/capstone', '/challenges']
+  const protectedRoutes = ['/lessons', '/capstone', '/challenges', '/dashboard']
   const isProtectedRoute = protectedRoutes.some((route) =>
     request.nextUrl.pathname.startsWith(route)
   )
@@ -45,5 +45,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/lessons/:path*', '/capstone/:path*', '/challenges/:path*'],
+  matcher: ['/lessons/:path*', '/capstone/:path*', '/challenges/:path*', '/dashboard/:path*'],
 }
