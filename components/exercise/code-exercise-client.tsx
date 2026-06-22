@@ -622,9 +622,19 @@ export function CodeExerciseClient({
           ) : null}
 
           {explanationState === 'error' ? (
-            <p className="text-sm text-red-300">
-              No se pudo generar la explicación. Intentá de nuevo.
-            </p>
+            <div className="flex flex-col gap-2">
+              <p className="text-sm text-red-300">
+                No se pudo generar la explicación. Intentá de nuevo.
+              </p>
+              <button
+                onClick={() => {
+                  setExplanationState('idle')
+                }}
+                className="w-full rounded-lg border border-cyan-600 bg-cyan-600/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-600/20 md:w-auto"
+              >
+                Reintentar
+              </button>
+            </div>
           ) : null}
         </div>
       ) : null}
