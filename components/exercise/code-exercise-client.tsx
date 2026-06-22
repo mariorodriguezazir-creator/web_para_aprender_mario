@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { evaluateAndSaveAttempt, saveAttempt } from '@/app/actions/attempts'
+import { evaluateAndSaveAttempt, explainConcept, saveAttempt } from '@/app/actions/attempts'
 import { MonacoEditorWrapper } from '@/components/editor/monaco-editor-wrapper'
 import { HtmlPreview } from '@/components/preview/html-preview'
 import { JsConsole, type ConsoleEntry } from '@/components/preview/js-console'
 
 type ExerciseState = 'idle' | 'running' | 'evaluating' | 'passed' | 'failed'
+type ExplanationState = 'idle' | 'loading' | 'loaded' | 'error'
 
 interface AiResult {
   score: number
@@ -191,6 +192,10 @@ export function CodeExerciseClient({
     passed: boolean
     fallback?: boolean
   } | null>(null)
+  const [attemptId, setAttemptId] = useState<string | null>(null)
+  const [explanation, setExplanation] = useState<string | null>(null)
+  const [explanationRequested, setExplanationRequested] = useState(false)
+  const [explanationState, setExplanationState] = useState<ExplanationState>('idle')
   const [consoleEntries, setConsoleEntries] = useState<ConsoleEntry[]>([])
   const workerRef = useRef<Worker | null>(null)
   const timeoutRef = useRef<number | null>(null)
@@ -370,6 +375,10 @@ export function CodeExerciseClient({
         }
 
       setAiResult(nextAiResult)
+      setAttemptId(result.attemptId)
+      setExplanationRequested(result.explanationRequested)
+      setExplanation(null)
+      setExplanationState('idle')
       setExerciseState(nextAiResult.score >= 70 ? 'passed' : 'failed')
     } catch {
       const fallbackResult = buildHeuristicFallbackResult(validate(currentCode))
@@ -391,7 +400,30 @@ export function CodeExerciseClient({
     setCode(exercise.starterCode)
     setExerciseState('idle')
     setAiResult(null)
+    setAttemptId(null)
+    setExplanation(null)
+    setExplanationRequested(false)
+    setExplanationState('idle')
     setConsoleEntries([])
+  }
+
+  async function handleExplainConcept() {
+    if (!attemptId || explanationState !== 'idle' || explanationRequested) {
+      return
+    }
+
+    setExplanationState('loading')
+
+    const result = await explainConcept(attemptId)
+
+    if (!result.success) {
+      setExplanationState('error')
+      return
+    }
+
+    setExplanation(result.explanation)
+    setExplanationRequested(result.explanationRequested)
+    setExplanationState('loaded')
   }
 
   const badge = STATE_BADGE[exerciseState]
@@ -506,30 +538,105 @@ export function CodeExerciseClient({
       ) : null}
 
       {shouldShowAiResult ? (
-        <section className="mb-4 rounded-lg border border-slate-700 bg-slate-950/50 p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h4 className="text-sm font-semibold text-slate-100">Feedback de la evaluación</h4>
-            <span
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${scoreBadgeClassName}`}
+        <div className="mb-4 grid gap-4">
+          {explanationState === 'loaded' && explanation ? (
+            <div className="grid gap-4 md:grid-cols-2">
+              <section className="rounded-lg border border-slate-700 bg-slate-950/50 p-4">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                  <h4 className="text-sm font-semibold text-slate-100">Feedback de la evaluación</h4>
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${scoreBadgeClassName}`}
+                  >
+                    Puntaje: {aiResult.score}/100
+                  </span>
+                </div>
+
+                <ul className="list-disc space-y-2 pl-5 text-sm text-slate-300">
+                  {aiResult.feedback.map((item) => (
+                    <li key={`${aiResult.score}-${item}`}>{item}</li>
+                  ))}
+                </ul>
+
+                {aiResult.hint ? (
+                  <p className="mt-3 text-sm italic text-slate-400">Pista: {aiResult.hint}</p>
+                ) : null}
+
+                {aiResult.fallback === true ? (
+                  <p className="mt-3 text-xs text-slate-500">Evaluación local (sin conexión a IA)</p>
+                ) : null}
+              </section>
+
+              <section className="rounded-lg border border-cyan-700 bg-cyan-950/20 p-4">
+                <h4 className="mb-3 text-sm font-semibold text-cyan-100">Explicación del concepto</h4>
+                <p className="text-sm leading-relaxed text-slate-200">{explanation}</p>
+              </section>
+            </div>
+          ) : (
+            <section className="rounded-lg border border-slate-700 bg-slate-950/50 p-4">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <h4 className="text-sm font-semibold text-slate-100">Feedback de la evaluación</h4>
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-semibold ${scoreBadgeClassName}`}
+                >
+                  Puntaje: {aiResult.score}/100
+                </span>
+              </div>
+
+              <ul className="list-disc space-y-2 pl-5 text-sm text-slate-300">
+                {aiResult.feedback.map((item) => (
+                  <li key={`${aiResult.score}-${item}`}>{item}</li>
+                ))}
+              </ul>
+
+              {aiResult.hint ? (
+                <p className="mt-3 text-sm italic text-slate-400">Pista: {aiResult.hint}</p>
+              ) : null}
+
+              {aiResult.fallback === true ? (
+                <p className="mt-3 text-xs text-slate-500">Evaluación local (sin conexión a IA)</p>
+              ) : null}
+            </section>
+          )}
+
+          {aiResult.score < 60 && !explanationRequested && explanationState === 'idle' ? (
+            <button
+              onClick={() => {
+                void handleExplainConcept()
+              }}
+              disabled={!attemptId}
+              className="w-full rounded-lg border border-cyan-600 bg-cyan-600/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-600/20 disabled:cursor-not-allowed disabled:opacity-50 md:w-auto"
             >
-              Puntaje: {aiResult.score}/100
-            </span>
-          </div>
-
-          <ul className="list-disc space-y-2 pl-5 text-sm text-slate-300">
-            {aiResult.feedback.map((item) => (
-              <li key={`${aiResult.score}-${item}`}>{item}</li>
-            ))}
-          </ul>
-
-          {aiResult.hint ? (
-            <p className="mt-3 text-sm italic text-slate-400">Pista: {aiResult.hint}</p>
+              ¿Por qué fallé?
+            </button>
           ) : null}
 
-          {aiResult.fallback === true ? (
-            <p className="mt-3 text-xs text-slate-500">Evaluación local (sin conexión a IA)</p>
+          {explanationRequested && explanationState === 'idle' ? (
+            <p className="text-sm text-slate-400">Ya pediste la explicación para este intento.</p>
           ) : null}
-        </section>
+
+          {explanationState === 'loading' ? (
+            <div className="flex items-center gap-3 text-sm text-cyan-200">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-cyan-400 border-t-transparent" />
+              <span>Generando explicación...</span>
+            </div>
+          ) : null}
+
+          {explanationState === 'error' ? (
+            <div className="flex flex-col gap-2">
+              <p className="text-sm text-red-300">
+                No se pudo generar la explicación. Intentá de nuevo.
+              </p>
+              <button
+                onClick={() => {
+                  setExplanationState('idle')
+                }}
+                className="w-full rounded-lg border border-cyan-600 bg-cyan-600/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-600/20 md:w-auto"
+              >
+                Reintentar
+              </button>
+            </div>
+          ) : null}
+        </div>
       ) : null}
 
       <div className="flex flex-wrap gap-3">
