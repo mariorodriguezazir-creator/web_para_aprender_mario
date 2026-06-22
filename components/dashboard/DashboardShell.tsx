@@ -1,0 +1,56 @@
+import type { DashboardData } from '@/lib/data/analytics'
+import { ActivityHeatmapDynamic } from '@/components/charts/ActivityHeatmapDynamic'
+import { ScoreTrendChartDynamic } from '@/components/charts/ScoreTrendChartDynamic'
+import { ReviewForecastWidget } from './ReviewForecastWidget'
+import { StatCards } from './StatCards'
+import { TopicMasteryGrid } from './TopicMasteryGrid'
+import { WindowSelector } from './WindowSelector'
+
+interface DashboardShellProps {
+  data: DashboardData
+}
+
+export function DashboardShell({ data }: DashboardShellProps) {
+  return (
+    <div className="mx-auto max-w-7xl space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-100">Dashboard</h1>
+          <p className="text-sm text-slate-400">Seguí tu progreso y actividad de aprendizaje</p>
+        </div>
+        <WindowSelector activeWindow={data.window} />
+      </div>
+
+      <StatCards summary={data.summary} />
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        <section className="rounded-xl border border-slate-800 bg-slate-950/50 p-4 lg:col-span-2">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-400">
+            Tendencia de puntajes
+          </h2>
+          <div className="h-64">
+            <ScoreTrendChartDynamic data={data.scoreTrend} />
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-slate-800 bg-slate-950/50 p-4">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-400">
+            Dominio por tema
+          </h2>
+          <TopicMasteryGrid rows={data.topicMastery} />
+        </section>
+      </div>
+
+      <section className="rounded-xl border border-slate-800 bg-slate-950/50 p-4">
+        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-400">
+          Mapa de actividad
+        </h2>
+        <div className="h-40">
+          <ActivityHeatmapDynamic data={data.heatmap} />
+        </div>
+      </section>
+
+      <ReviewForecastWidget forecast={data.forecast} />
+    </div>
+  )
+}

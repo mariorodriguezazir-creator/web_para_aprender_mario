@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { DashboardNavLink } from "@/components/dashboard/DashboardNavLink";
 import { ModuleListServer } from "@/components/module-list-server";
 import { ReviewBadge } from "@/components/reviews/ReviewBadge";
 import { Sidebar } from "@/components/sidebar";
@@ -36,6 +37,7 @@ export default async function RootLayout({
           <Sidebar
             user={userProp}
             reviewBadge={user ? <ReviewBadge userId={user.id} /> : null}
+            topLinks={user ? <DashboardNavLink /> : null}
           >
             <ModuleListServer userId={user?.id} />
           </Sidebar>

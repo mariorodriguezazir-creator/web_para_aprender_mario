@@ -9,6 +9,7 @@ import { signOut } from "@/app/actions/auth";
 interface SidebarProps {
   children: React.ReactNode;
   reviewBadge?: React.ReactNode;
+  topLinks?: React.ReactNode;
   user: { email: string; id: string } | null;
 }
 
@@ -20,7 +21,7 @@ function truncateEmail(email: string): string {
   return `${email.slice(0, 21)}...`;
 }
 
-export function Sidebar({ children, reviewBadge, user }: SidebarProps) {
+export function Sidebar({ children, reviewBadge, topLinks, user }: SidebarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -78,7 +79,8 @@ export function Sidebar({ children, reviewBadge, user }: SidebarProps) {
             <div className="min-h-0 flex-1 overflow-y-auto space-y-4 px-5 pb-4">
               {reviewBadge ? <div>{reviewBadge}</div> : null}
 
-              <nav aria-label="Navegación lateral">
+              <nav aria-label="Navegación lateral" className="space-y-3">
+                {topLinks ? <div>{topLinks}</div> : null}
                 {children}
               </nav>
             </div>
