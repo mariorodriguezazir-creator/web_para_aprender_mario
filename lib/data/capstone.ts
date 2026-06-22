@@ -13,7 +13,7 @@ import { prisma } from '@/lib/prisma'
  * without filtering by moduleIds. Cached per request via React cache()
  * so multiple callers (homepage + sidebar) deduplicate automatically.
  */
-const getAllPassedCapstoneModuleIds = cache(async (userId: string): Promise<Set<string>> => {
+export const getAllPassedCapstoneModuleIds = cache(async (userId: string): Promise<Set<string>> => {
   const passedAttempts = await prisma.capstoneAttempt.findMany({
     where: {
       userId,
