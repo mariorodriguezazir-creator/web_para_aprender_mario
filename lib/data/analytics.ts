@@ -38,8 +38,8 @@ export interface DashboardSummary {
 
 export interface DashboardData {
   window: DashboardWindow
-  scoreTrend: ScoreTrendPoint[]
-  heatmap: ActivityHeatmapPoint[]
+  scoreTrend?: ScoreTrendPoint[]
+  heatmap?: ActivityHeatmapPoint[]
   topicMastery: TopicMasteryRow[]
   summary: DashboardSummary
   forecast: ReviewStats
@@ -62,7 +62,7 @@ function getWindowStart(window: DashboardWindow): Date | null {
 
   const days = window === '7d' ? 7 : 30
   const start = new Date()
-  start.setUTCDate(start.getUTCDate() - days)
+  start.setUTCDate(start.getUTCDate() - (days - 1))
   start.setUTCHours(0, 0, 0, 0)
 
   return start
@@ -92,6 +92,7 @@ function buildDateBuckets(window: DashboardWindow): Map<string, number> {
   return buckets
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function getScoreTrend(
   userId: string,
   window: DashboardWindow
@@ -145,6 +146,7 @@ async function getScoreTrend(
   })
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function getActivityHeatmap(
   userId: string,
   window: DashboardWindow
@@ -273,9 +275,7 @@ export const getDashboardData = cache(async (
   userId: string,
   window: DashboardWindow
 ): Promise<DashboardData> => {
-  const [scoreTrend, heatmap, topicMastery, summary, forecast] = await Promise.all([
-    getScoreTrend(userId, window),
-    getActivityHeatmap(userId, window),
+  const [topicMastery, summary, forecast] = await Promise.all([
     getTopicMastery(userId, window),
     getSummaryStats(userId),
     getReviewStats(userId),
@@ -283,8 +283,6 @@ export const getDashboardData = cache(async (
 
   return {
     window,
-    scoreTrend,
-    heatmap,
     topicMastery,
     summary,
     forecast,
