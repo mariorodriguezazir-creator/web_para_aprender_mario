@@ -27,7 +27,7 @@ export function DashboardShell({ data }: DashboardShellProps) {
             Tendencia de puntajes
           </h2>
           <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-slate-800 bg-slate-900/30">
-            <p className="text-sm text-slate-500">Gráfico de tendencia disponible en PR #2</p>
+            <p className="text-sm text-slate-500">Próximamente</p>
           </div>
         </section>
 
@@ -44,7 +44,7 @@ export function DashboardShell({ data }: DashboardShellProps) {
           Mapa de actividad
         </h2>
         <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-slate-800 bg-slate-900/30">
-          <p className="text-sm text-slate-500">Mapa de calor disponible en PR #2</p>
+          <p className="text-sm text-slate-500">Próximamente</p>
         </div>
       </section>
 
