@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 
+import { checkAndRecordChatRateLimit } from '@/lib/data/chat-rate-limit'
 import { getGeminiClient, GEMINI_MODEL, withTimeout } from '@/lib/gemini'
-import { prisma } from '@/lib/prisma'
 import {
   buildChatSystemPrompt,
   buildConversationHistory,
@@ -32,33 +32,23 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  // Server-side rate limiting: 20 messages per hour per user
-  const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000)
-  try {
-    const messageCount = await prisma.chatRateLimit.count({
-      where: {
-        userId: user.id,
-        createdAt: {
-          gte: oneHourAgo,
-        },
-      },
-    })
+  // Server-side rate limiting: 20 messages per hour per user.
+  // Fail-closed: if the quota cannot be verified, deny the request rather
+  // than allow uncapped AI usage.
+  const rateLimit = await checkAndRecordChatRateLimit(user.id)
 
-    if (messageCount >= 20) {
-      return NextResponse.json(
-        { error: 'Has excedido el límite de 20 mensajes por hora. Por favor intentá de nuevo más tarde.' },
-        { status: 429 }
-      )
-    }
+  if (rateLimit.status === 'rate_limited') {
+    return NextResponse.json(
+      { error: 'Has excedido el límite de 20 mensajes por hora. Por favor intentá de nuevo más tarde.' },
+      { status: 429 }
+    )
+  }
 
-    // Log this message request
-    await prisma.chatRateLimit.create({
-      data: {
-        userId: user.id,
-      },
-    })
-  } catch (error) {
-    console.error('Error in chat rate limit check:', error)
+  if (rateLimit.status === 'error') {
+    return NextResponse.json(
+      { error: 'No pudimos verificar el límite de uso del asistente. Intentá de nuevo en unos segundos.' },
+      { status: 503 }
+    )
   }
 
   let body: ChatRequestBody
