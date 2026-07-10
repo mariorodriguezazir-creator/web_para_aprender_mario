@@ -1,5 +1,8 @@
 import { type ResponseSchema, SchemaType } from '@google/generative-ai'
 
+/** Minimum score (0-100) required to pass an exercise or challenge. */
+export const PASSING_SCORE = 70
+
 export interface EvaluationResponse {
   score: number
   feedback: string[]
@@ -69,7 +72,7 @@ export function buildEvaluationPrompt(
     '- score debe ser un número entero o decimal entre 0 y 100.',
     '- feedback debe ser un array de 2 a 5 observaciones concretas en español rioplatense.',
     '- hint es opcional y conviene incluirla solo si la solución no aprueba.',
-    '- passed debe ser true únicamente si score >= 70.',
+    `- passed debe ser true únicamente si score >= ${PASSING_SCORE}.`,
     '- Basate en la rúbrica y en el código real; no inventes problemas que no se vean en el código.',
     '- No afirmes que el resultado visual es correcto si no hay fixture HTML específico o si faltan selectores objetivo en ese fixture.',
     `- Si no se puede verificar el resultado visual, feedback DEBE incluir exactamente: "${VISUAL_VERIFICATION_DISCLAIMER}".`,
@@ -137,6 +140,6 @@ export function validateEvaluationResponse(raw: unknown): EvaluationResponse {
     score,
     feedback,
     hint,
-    passed: score >= 70,
+    passed: score >= PASSING_SCORE,
   }
 }

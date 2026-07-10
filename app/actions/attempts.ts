@@ -9,6 +9,7 @@ import { GEMINI_MODEL, getGeminiClient, withTimeout } from '@/lib/gemini'
 import { prisma } from '@/lib/prisma'
 import {
   buildConceptExplainerPrompt,
+  evaluateConceptEligibility,
   validateExplanationResponse,
 } from '@/lib/prompts/concept-explainer'
 
@@ -232,16 +233,10 @@ export async function explainConcept(attemptId: string): Promise<ExplainConceptR
     return { success: false, error: 'not_found' }
   }
 
-  if (attempt.userId === null || attempt.userId !== user.id) {
-    return { success: false, error: 'not_found' }
-  }
+  const eligibility = evaluateConceptEligibility(attempt, user.id)
 
-  if (attempt.explanationRequested) {
-    return { success: false, error: 'already_requested' }
-  }
-
-  if (attempt.aiScore >= 60) {
-    return { success: false, error: 'not_failed' }
+  if (!eligibility.eligible) {
+    return { success: false, error: eligibility.error }
   }
 
   try {

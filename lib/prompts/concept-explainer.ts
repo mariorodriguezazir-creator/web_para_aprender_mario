@@ -1,3 +1,51 @@
+import { PASSING_SCORE } from '@/lib/prompts/code-evaluation'
+
+export type ConceptEligibilityError =
+  | 'not_found'
+  | 'already_requested'
+  | 'not_failed'
+
+export type ConceptEligibility =
+  | { eligible: true }
+  | { eligible: false; error: ConceptEligibilityError }
+
+interface ConceptEligibilityAttempt {
+  userId: string | null
+  explanationRequested: boolean
+  aiScore: number
+}
+
+/**
+ * Decide whether a failed attempt qualifies for a "why did I fail?" concept
+ * explanation. Eligible only when the attempt belongs to the requester, has
+ * not already been explained, and did NOT pass (score below PASSING_SCORE).
+ *
+ * The failing band (e.g. 60-69) MUST qualify: those learners failed the
+ * exercise and benefit the most from a conceptual nudge.
+ */
+export function evaluateConceptEligibility(
+  attempt: ConceptEligibilityAttempt | null,
+  requesterId: string
+): ConceptEligibility {
+  if (!attempt) {
+    return { eligible: false, error: 'not_found' }
+  }
+
+  if (attempt.userId === null || attempt.userId !== requesterId) {
+    return { eligible: false, error: 'not_found' }
+  }
+
+  if (attempt.explanationRequested) {
+    return { eligible: false, error: 'already_requested' }
+  }
+
+  if (attempt.aiScore >= PASSING_SCORE) {
+    return { eligible: false, error: 'not_failed' }
+  }
+
+  return { eligible: true }
+}
+
 export interface ConceptExplainerInput {
   exercise: {
     title: string

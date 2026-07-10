@@ -1,5 +1,6 @@
 import { type ResponseSchema, SchemaType } from '@google/generative-ai'
 
+import { PASSING_SCORE } from '@/lib/prompts/code-evaluation'
 import {
   type CapstoneEvaluationResult,
   type CriterionResult,
@@ -153,7 +154,7 @@ function normalizeCriterion(raw: unknown, criterion: string): CriterionResult {
 
   return {
     score,
-    passed: score >= 70,
+    passed: score >= PASSING_SCORE,
     feedback: normalizeFeedback(raw.feedback, criterion),
   }
 }
