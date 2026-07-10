@@ -55,6 +55,7 @@ dev-server.err.log
 .claude/
 .kiro/
 .playwright-mcp/
+.playwright-cli/
 
 # archivos internos generados
 all_files.txt
