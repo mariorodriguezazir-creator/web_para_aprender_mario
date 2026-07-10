@@ -35,8 +35,8 @@ Chain strategy: feature-branch-chain
 
 ## Phase 3: Client Charts
 
-- [ ] **T5** — Build activity heatmap. `ActivityHeatmap.tsx` (pure SVG, GitHub-style 7-row × N-column grid, color scale 0–4+ based on daily learning-action count), `ActivityHeatmapDynamic.tsx` (next/dynamic wrapper with ssr:false). Deps: T2. LoC: ~52. Done: heatmap grid renders with colored cells for learning days; empty windows show sparse grid. `feat(dashboard): add activity heatmap (custom SVG)`
-- [ ] **T6** — Build score trend chart. `ScoreTrendChart.tsx` (recharts `LineChart` with daily avg attempt score line + `Scatter` dots for capstone scores, 0–100 Y-axis, date X-axis, empty state "Sin intentos todavía"), `ScoreTrendChartDynamic.tsx` (next/dynamic wrapper with ssr:false + `<Skeleton>` loading). Deps: T1 (recharts), T2 (types). LoC: ~62. Done: chart renders with attempt/capstone data for each window; empty window shows placeholder. `feat(dashboard): add score trend chart (recharts)`
+- [x] **T5** — Build activity heatmap. `ActivityHeatmap.tsx` (pure SVG, GitHub-style 7-row × N-column grid, color scale 0–4+ based on daily learning-action count), `ActivityHeatmapDynamic.tsx` (next/dynamic wrapper with ssr:false). Deps: T2. LoC: ~52. Done: heatmap grid renders with colored cells for learning days; empty windows show sparse grid. `feat(dashboard): add activity heatmap (custom SVG)`
+- [x] **T6** — Build score trend chart. `ScoreTrendChart.tsx` (recharts `LineChart` with daily avg attempt score line + `Scatter` dots for capstone scores, 0–100 Y-axis, date X-axis, empty state "Sin intentos todavía"), `ScoreTrendChartDynamic.tsx` (next/dynamic wrapper with ssr:false + `<Skeleton>` loading). Deps: T1 (recharts), T2 (types). LoC: ~62. Done: chart renders with attempt/capstone data for each window; empty window shows placeholder. `feat(dashboard): add score trend chart (recharts)`
 
 ## Phase 4: Integration
 
